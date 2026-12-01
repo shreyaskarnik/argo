@@ -27,16 +27,19 @@ runs:
       run: |
         sudo apt-get update -o Acquire::Retries=3
         sudo apt-get install -y --no-install-recommends --download-only -o Acquire::Retries=3 ffmpeg
-        mkdir -p ~/ffmpeg-apt/archives
+        mkdir -p ~/ffmpeg-apt/archives ~/ffmpeg-apt/lists
         cp /var/cache/apt/archives/*.deb ~/ffmpeg-apt/archives/
-        cp -r /var/lib/apt/lists ~/ffmpeg-apt/lists
+        # The index files only: `lock` and `partial/` are root-only and not needed.
+        sudo find /var/lib/apt/lists -maxdepth 1 -type f ! -name lock -exec cp -t "$HOME/ffmpeg-apt/lists" {} +
+        sudo chown -R "$(id -u):$(id -g)" ~/ffmpeg-apt
 
     # --no-download: everything comes from the restored lists and .debs, so
     # this step never contacts the mirror.
     - shell: bash
       run: |
         sudo rm -rf /var/lib/apt/lists
-        sudo cp -r ~/ffmpeg-apt/lists /var/lib/apt/lists
+        sudo mkdir -p /var/lib/apt/lists/partial
+        sudo cp ~/ffmpeg-apt/lists/* /var/lib/apt/lists/
         sudo cp ~/ffmpeg-apt/archives/*.deb /var/cache/apt/archives/
         sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --no-download ffmpeg
         ffmpeg -version | head -1
