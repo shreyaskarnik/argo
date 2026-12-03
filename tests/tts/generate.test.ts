@@ -196,4 +196,16 @@ describe('generateClips', () => {
       lang: 'hi-IN',
     });
   });
+
+  it('regenerates clips when the engine changes', async () => {
+    writeManifest([{ scene: 'intro', text: 'Hello world', voice: 'af_heart' }]);
+    const kokoro = { ...createMockTTSEngine(), describe: () => ({ engine: 'kokoro' }) };
+    const openai = { ...createMockTTSEngine(), describe: () => ({ engine: 'openai' }) };
+
+    const first = await generateClips({ manifestPath, demoName, engine: kokoro, projectRoot: tmpDir });
+    const second = await generateClips({ manifestPath, demoName, engine: openai, projectRoot: tmpDir });
+
+    expect(openai.calls).toHaveLength(1);
+    expect(second[0].clipPath).not.toBe(first[0].clipPath);
+  });
 });
