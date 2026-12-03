@@ -102,6 +102,24 @@ describe('ClipCache', () => {
       const entry2: ManifestEntry = { scene: 'intro', text: 'Hello world', lang: 'hi-IN' };
       expect(cache.getClipPath(demoName, entry)).not.toBe(cache.getClipPath(demoName, entry2));
     });
+
+    it('different engine produces different hash', () => {
+      const kokoro: ManifestEntry = { ...entry, voice: 'af_heart', engine: { engine: 'kokoro' } };
+      const openai: ManifestEntry = { ...entry, voice: 'af_heart', engine: { engine: 'openai' } };
+      expect(cache.getClipPath(demoName, kokoro)).not.toBe(cache.getClipPath(demoName, openai));
+    });
+
+    it('different model of the same engine produces different hash', () => {
+      const a: ManifestEntry = { ...entry, engine: { engine: 'openai', model: 'tts-1' } };
+      const b: ManifestEntry = { ...entry, engine: { engine: 'openai', model: 'gpt-4o-mini-tts' } };
+      expect(cache.getClipPath(demoName, a)).not.toBe(cache.getClipPath(demoName, b));
+    });
+
+    it('an engine that does not describe itself keeps the engine-less key', () => {
+      // Custom engines without describe() have nothing to add to the key.
+      const undescribed: ManifestEntry = { ...entry, engine: undefined };
+      expect(cache.getClipPath(demoName, undescribed)).toBe(cache.getClipPath(demoName, entry));
+    });
   });
 
   describe('independent per demo name', () => {

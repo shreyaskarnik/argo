@@ -5,6 +5,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import type { TTSEngine, TTSEngineMetadata } from './engine.js';
 
 export interface ManifestEntry {
   scene: string;
@@ -12,6 +13,17 @@ export interface ManifestEntry {
   voice?: string;
   speed?: number;
   lang?: string;
+  /** The engine's `describe()`: engine, model, and any option that changes
+   *  the audio. Voice names are not unique across engines (`af_heart` is
+   *  Kokoro's, but an OpenAI-compatible server can serve one too), so a clip
+   *  is only reusable by the engine that made it. */
+  engine?: TTSEngineMetadata;
+}
+
+/** What an engine contributes to the clip cache key. Custom engines without
+ *  `describe()` contribute nothing and keep the engine-less key. */
+export function engineCacheKey(engine: TTSEngine | undefined): TTSEngineMetadata | undefined {
+  return engine?.describe?.();
 }
 
 export class ClipCache {
@@ -81,10 +93,12 @@ export class ClipCache {
   }
 
   private computeHash(entry: ManifestEntry): string {
-    const { scene, text, voice, speed, lang } = entry;
+    const { scene, text, voice, speed, lang, engine } = entry;
+    // An undefined `engine` is dropped by JSON.stringify, so the key of an
+    // engine without describe() is the same as before engines were keyed.
     return crypto
       .createHash('sha256')
-      .update(JSON.stringify({ scene, text, voice, speed, lang }))
+      .update(JSON.stringify({ scene, text, voice, speed, lang, engine }))
       .digest('hex');
   }
 }

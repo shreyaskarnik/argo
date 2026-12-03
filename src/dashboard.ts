@@ -10,14 +10,20 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { discoverDemos } from './pipeline.js';
 import { startPreviewServer } from './preview.js';
+import type { TTSEngineMetadata } from './tts/engine.js';
 
 export interface DashboardOptions {
   demosDir: string;
   outputDir: string;
   argoDir?: string;
   port?: number;
-  ttsDefaults?: { voice: string; speed: number };
+  ttsDefaults?: { voice: string; speed: number; engine?: TTSEngineMetadata };
   exportConfig?: import('./preview.js').PreviewExportConfig;
+  /** Options for one demo's preview, resolved when it is opened. They override
+   *  the ones above: a demo can have its own config, with another TTS engine. */
+  resolvePreviewOptions?: (demoName: string) => Promise<
+    Pick<import('./preview.js').PreviewOptions, 'ttsDefaults' | 'exportConfig' | 'configPath'>
+  >;
 }
 
 interface DemoStatus {
@@ -147,7 +153,7 @@ function renderDashboardHTML(statuses: DemoStatus[], port: number): string {
 }
 
 export async function startDashboardServer(options: DashboardOptions): Promise<{ url: string; close: () => void }> {
-  const { demosDir, outputDir, argoDir: customArgoDir, port: preferredPort, ttsDefaults, exportConfig } = options;
+  const { demosDir, outputDir, argoDir: customArgoDir, port: preferredPort, ttsDefaults, exportConfig, resolvePreviewOptions } = options;
 
   // Track spawned preview servers to avoid duplicates
   const previewServers = new Map<string, { url: string; close: () => void }>(); // demo name → preview handle
@@ -176,6 +182,7 @@ export async function startDashboardServer(options: DashboardOptions): Promise<{
             outputDir,
             ttsDefaults: ttsDefaults ?? { voice: 'af_heart', speed: 1.0 },
             exportConfig,
+            ...await resolvePreviewOptions?.(name),
           });
           previewServers.set(name, preview);
           res.writeHead(302, { Location: preview.url });

@@ -1,9 +1,9 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { describeWithCapability } from './helpers/capability.js';
 import { mkdtemp, rm, writeFile, mkdir } from 'node:fs/promises';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { join } from 'node:path';
+import { delimiter, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { startPreviewServer } from '../src/preview.js';
 import { ClipCache } from '../src/tts/cache.js';
@@ -496,6 +496,92 @@ describePreview('preview server', () => {
 
     const aligned = readFileSync(join(argoDir, demoName, 'narration-aligned.wav'));
     expect(parseWavHeader(aligned).durationMs).toBeGreaterThan(5000);
+  });
+
+  it('POST /api/regen-clip keeps the narration when scenes have text but no clip is found', async () => {
+    const { argoDir, demosDir } = await scaffoldDemo(dir, 'test-demo');
+    const demoDir = join(argoDir, 'test-demo');
+    const durationsBefore = readFileSync(join(demoDir, '.scene-durations.json'), 'utf-8');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const server = await startPreviewServer({
+        demoName: 'test-demo',
+        argoDir,
+        demosDir,
+        regenerateTts: async () => {},
+      });
+      close = server.close;
+
+      const resp = await fetch(`${server.url}/api/regen-clip`, {
+        method: 'POST',
+        body: JSON.stringify({ scene: 'feature' }),
+      });
+      expect(resp.status).toBe(200);
+      expect((await resp.json()).durationMs).toBe(2400);
+      expect(readFileSync(join(demoDir, 'narration-aligned.wav'), 'utf-8')).toBe('fake-wav');
+      expect(readFileSync(join(demoDir, '.scene-durations.json'), 'utf-8')).toBe(durationsBefore);
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('welcome, feature, closing'));
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  it('POST /api/regen-clip removes the narration of a demo whose scenes have no text', async () => {
+    const { argoDir, demosDir } = await scaffoldDemo(dir, 'test-demo');
+    writeFileSync(join(demosDir, 'test-demo.scenes.json'), JSON.stringify([{ scene: 'welcome' }]));
+    const server = await startPreviewServer({
+      demoName: 'test-demo',
+      argoDir,
+      demosDir,
+      regenerateTts: async () => {},
+    });
+    close = server.close;
+
+    await fetch(`${server.url}/api/regen-clip`, {
+      method: 'POST',
+      body: JSON.stringify({ scene: 'welcome' }),
+    });
+    expect(existsSync(join(argoDir, 'test-demo', 'narration-aligned.wav'))).toBe(false);
+  });
+
+  describe.skipIf(process.platform === 'win32')('commands the preview runs', () => {
+    const originalPath = process.env.PATH;
+    afterEach(() => { process.env.PATH = originalPath; });
+
+    /** Put an `npx` first on PATH that records its arguments and does nothing. */
+    async function commandRunBy(endpoint: string, configPath?: string): Promise<string[]> {
+      const { argoDir, demosDir } = await scaffoldDemo(dir, 'test-demo');
+      const log = join(dir, 'npx.log');
+      const binDir = join(dir, 'bin');
+      await mkdir(binDir, { recursive: true });
+      await writeFile(join(binDir, 'npx'), `#!/bin/sh\nprintf '%s\\n' "$@" > '${log}'\n`, { mode: 0o755 });
+      process.env.PATH = `${binDir}${delimiter}${originalPath}`;
+
+      const server = await startPreviewServer({ demoName: 'test-demo', argoDir, demosDir, configPath });
+      close = server.close;
+      const resp = await fetch(`${server.url}${endpoint}`, {
+        method: 'POST',
+        body: JSON.stringify({ scene: 'welcome' }),
+      });
+      await resp.text();
+      return readFileSync(log, 'utf-8').trimEnd().split('\n');
+    }
+
+    it('generates TTS with the config the preview was started with', async () => {
+      expect(await commandRunBy('/api/regen-clip', 'other.config.mjs')).toEqual([
+        'argo', '-c', 'other.config.mjs', 'tts', 'generate', join(dir, 'demos', 'test-demo.scenes.json'),
+      ]);
+    });
+
+    it('re-records with the config the preview was started with', async () => {
+      expect(await commandRunBy('/api/rerecord', 'other.config.mjs')).toEqual([
+        'argo', '-c', 'other.config.mjs', 'pipeline', 'test-demo',
+      ]);
+    });
+
+    it('passes no config when the preview was started without one', async () => {
+      expect(await commandRunBy('/api/rerecord')).toEqual(['argo', 'pipeline', 'test-demo']);
+    });
   });
 
   it('rejects startup when the requested port is already in use', async () => {
