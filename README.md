@@ -781,7 +781,7 @@ export: {
 }
 ```
 
-TTS runs once, then the pipeline records and exports each variant separately. Output: `videos/<demo>-vertical.mp4`, `videos/<demo>-square.mp4`.
+TTS runs once, then the pipeline records and exports each variant separately. Output: `videos/<demo>-vertical.mp4`, `videos/<demo>-square.mp4`, each with its subtitles under the same name (`videos/<demo>-vertical.srt` / `.vtt`).
 
 ### Batch Pipeline
 

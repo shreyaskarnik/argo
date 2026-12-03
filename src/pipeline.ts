@@ -642,9 +642,11 @@ export async function runPipeline(
         }
       } catch { /* ignore */ }
       mkdirSync(config.outputDir, { recursive: true });
+      // Named after the variant's video (<demo>-<variant>.mp4) so players pick
+      // them up. `<demo>.<variant>.srt` reads as a language track of <demo>.mp4.
       try {
-        writeFileSync(join(config.outputDir, `${demoName}.${variant.name}.srt`), generateSrt(variantPlacements, variantSceneTexts), 'utf-8');
-        writeFileSync(join(config.outputDir, `${demoName}.${variant.name}.vtt`), generateVtt(variantPlacements, variantSceneTexts), 'utf-8');
+        writeFileSync(join(config.outputDir, `${variantSubdir}.srt`), generateSrt(variantPlacements, variantSceneTexts), 'utf-8');
+        writeFileSync(join(config.outputDir, `${variantSubdir}.vtt`), generateVtt(variantPlacements, variantSceneTexts), 'utf-8');
       } catch { /* subtitles are best-effort */ }
 
       // Read camera moves for this variant if recorded
