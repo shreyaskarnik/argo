@@ -15,7 +15,7 @@ import { dirname, extname, join, relative, resolve } from 'node:path';
 import { renderTemplate, isZoneTemplateCue } from './overlays/templates.js';
 import { alignClips, schedulePlacements, type ClipInfo, type Placement, type SceneTiming } from './tts/align.js';
 import { ClipCache, type ManifestEntry } from './tts/cache.js';
-import { createWavBuffer, parseWavHeader } from './tts/engine.js';
+import { createWavBuffer, parseWavHeader, type TTSEngineMetadata } from './tts/engine.js';
 import type { OverlayManifestEntry, SceneEffect, Zone } from './overlays/types.js';
 import { generateSrt, generateVtt } from './subtitles.js';
 import { generateChapterMetadata } from './chapters.js';
@@ -69,7 +69,8 @@ export interface PreviewOptions {
   outputDir?: string;
   port?: number;
   open?: boolean;
-  ttsDefaults?: { voice?: string; speed?: number };
+  /** `engine` is the TTS engine's `describe()`, part of each clip's cache key. */
+  ttsDefaults?: { voice?: string; speed?: number; engine?: TTSEngineMetadata };
   exportConfig?: PreviewExportConfig;
   regenerateTts?: (args: { manifestPath: string; scene: string }) => Promise<void>;
 }
@@ -503,7 +504,7 @@ function refreshPreviewAudioArtifacts(
   demoName: string,
   argoDir: string,
   demosDir: string,
-  defaults?: { voice?: string; speed?: number },
+  defaults?: { voice?: string; speed?: number; engine?: TTSEngineMetadata },
 ): { sceneDurations: Record<string, number>; sceneReport: PreviewSceneReport | null } {
   const demoDir = join(argoDir, demoName);
   const scenesPath = join(demosDir, `${demoName}.scenes.json`);
@@ -535,6 +536,7 @@ function refreshPreviewAudioArtifacts(
       voice: entry.voice ?? defaults?.voice,
       speed: entry.speed ?? defaults?.speed,
       lang: entry.lang,
+      engine: defaults?.engine,
     };
     const clipPath = cache.getClipPath(demoName, cacheEntry);
     if (!existsSync(clipPath)) {

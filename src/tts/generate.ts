@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import type { TTSEngine } from './engine.js';
 import { parseWavHeader } from './engine.js';
-import { ClipCache, type ManifestEntry } from './cache.js';
+import { ClipCache, engineCacheKey, type ManifestEntry } from './cache.js';
 import { transcribeWav, warmTranscriber, DEFAULT_WHISPER_MODEL, type WordTiming } from './transcribe.js';
 
 export interface TranscribeConfig {
@@ -71,6 +71,7 @@ export async function generateClips(options: GenerateClipsOptions): Promise<Clip
   }
 
   const cache = new ClipCache(projectRoot);
+  const engineKey = engineCacheKey(engine);
 
   // Build manifest entries with defaults (skip entries with empty text for silent scenes)
   const entries: { entry: ManifestEntry; clipPath: string }[] = rawEntries
@@ -86,6 +87,7 @@ export async function generateClips(options: GenerateClipsOptions): Promise<Clip
         voice: (r.voice as string | undefined) ?? defaults?.voice,
         speed: (r.speed as number | undefined) ?? defaults?.speed,
         lang: r.lang as string | undefined,
+        engine: engineKey,
       };
       return { entry, clipPath: cache.getClipPath(demoName, entry) };
     });

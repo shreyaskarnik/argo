@@ -10,13 +10,14 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { discoverDemos } from './pipeline.js';
 import { startPreviewServer } from './preview.js';
+import type { TTSEngineMetadata } from './tts/engine.js';
 
 export interface DashboardOptions {
   demosDir: string;
   outputDir: string;
   argoDir?: string;
   port?: number;
-  ttsDefaults?: { voice: string; speed: number };
+  ttsDefaults?: { voice: string; speed: number; engine?: TTSEngineMetadata };
   exportConfig?: import('./preview.js').PreviewExportConfig;
 }
 

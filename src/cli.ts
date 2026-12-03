@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadConfig, resolveDemoConfigPath, resolveExportSize, type ArgoConfig, type BrowserEngine } from './config.js';
 import { record } from './record.js';
 import { generateClips } from './tts/generate.js';
+import { engineCacheKey } from './tts/cache.js';
 import { exportVideo } from './export.js';
 import { runPipeline, runBatchPipeline } from './pipeline.js';
 import { init, initFrom } from './init.js';
@@ -157,7 +158,7 @@ export function createProgram(): Command {
     .action(async (demo: string) => {
       validateDemoName(demo);
       const configPath = program.opts().config;
-      const config = await loadConfigForDemo(demo, configPath);
+      const config = await ensureTTSEngine(await loadConfigForDemo(demo, configPath));
       const exportSize = resolveExportSize(config);
       const demoDir = `.argo/${demo}`;
       const timingPath = `${demoDir}/.timing.json`;
@@ -183,7 +184,11 @@ export function createProgram(): Command {
         const sceneDurations = buildSceneDurationsFromCache(
           demo,
           manifestEntries,
-          { voice: config.tts.defaultVoice, speed: config.tts.defaultSpeed },
+          {
+            voice: config.tts.defaultVoice,
+            speed: config.tts.defaultSpeed,
+            engine: engineCacheKey(config.tts.engine),
+          },
         );
         const untrimmedPlacements = buildPlacementsFromTimingAndDurations(
           timing,
@@ -532,7 +537,7 @@ export function createProgram(): Command {
     .option('--port <number>', 'server port (default: auto)', parseInt)
     .action(async (demo: string | undefined, cmdOpts: { port?: number }) => {
       const configPath = program.opts().config;
-      const config = await loadConfigForDemo(demo, configPath);
+      const config = await ensureTTSEngine(await loadConfigForDemo(demo, configPath));
       const exportSize = resolveExportSize(config);
 
       if (!demo) {
@@ -541,7 +546,11 @@ export function createProgram(): Command {
           demosDir: config.demosDir,
           outputDir: config.outputDir,
           port: cmdOpts.port,
-          ttsDefaults: { voice: config.tts.defaultVoice, speed: config.tts.defaultSpeed },
+          ttsDefaults: {
+            voice: config.tts.defaultVoice,
+            speed: config.tts.defaultSpeed,
+            engine: engineCacheKey(config.tts.engine),
+          },
           exportConfig: {
             preset: config.export.preset,
             crf: config.export.crf,
@@ -581,6 +590,7 @@ export function createProgram(): Command {
         ttsDefaults: {
           voice: config.tts.defaultVoice,
           speed: config.tts.defaultSpeed,
+          engine: engineCacheKey(config.tts.engine),
         },
         exportConfig: {
           preset: config.export.preset,

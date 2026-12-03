@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { ClipCache } from '../src/tts/cache.js';
+import { createWavBuffer } from '../src/tts/engine.js';
 import {
+  buildSceneDurationsFromCache,
   buildPlacementsFromTimingAndDurations,
   computeHeadTrimMs,
   shiftPlacements,
@@ -30,5 +36,29 @@ describe('timeline helpers', () => {
     expect(shiftPlacements([{ scene: 'intro', startMs: 200, endMs: 900 }], 500)).toEqual([
       { scene: 'intro', startMs: 0, endMs: 400 },
     ]);
+  });
+});
+
+describe('buildSceneDurationsFromCache', () => {
+  it('finds only the clips the configured engine generated', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'argo-timeline-test-'));
+    try {
+      const kokoro = { engine: 'kokoro', model: 'm', dtype: 'q8' };
+      new ClipCache(root).cacheClip(
+        'demo',
+        { scene: 'intro', text: 'Hello', voice: 'af_heart', engine: kokoro },
+        createWavBuffer(new Float32Array(24000), 24000),
+      );
+      const entries = [{ scene: 'intro', text: 'Hello' }];
+
+      expect(
+        buildSceneDurationsFromCache('demo', entries, { voice: 'af_heart', engine: kokoro }, root),
+      ).toEqual({ intro: 1000 });
+      expect(
+        buildSceneDurationsFromCache('demo', entries, { voice: 'af_heart', engine: { engine: 'openai' } }, root),
+      ).toEqual({});
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
   });
 });
