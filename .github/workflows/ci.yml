@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       # ffmpeg is needed for boundary-frame extraction and shader pre-render.
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: ./.github/actions/setup-ffmpeg
       - run: npm install
       - run: npx playwright install --with-deps chromium
       - run: npm run build
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: ./.github/actions/setup-ffmpeg
       - run: npm install
       - run: npm run build
 
@@ -118,7 +118,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: ./.github/actions/setup-ffmpeg
       - run: npm install
       # chromium is also installed even when recording on webkit/firefox —
       # shader-render uses headless chromium for WebGL regardless of the

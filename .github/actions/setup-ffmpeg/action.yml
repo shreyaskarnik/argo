@@ -1,0 +1,45 @@
+name: Set up ffmpeg
+description: >
+  Install Ubuntu's ffmpeg from a cached copy of apt's package lists and .deb
+  files. A cold install downloads ~200 packages from the Ubuntu mirror, and a
+  slow mirror has stalled jobs past their timeout; with the cache, only the
+  first run per runner image touches the mirror.
+
+runs:
+  using: composite
+  steps:
+    - id: key
+      shell: bash
+      # ImageOS/ImageVersion change when GitHub updates the runner image,
+      # which is when the packages ffmpeg needs can change too.
+      run: echo "key=ffmpeg-apt-${ImageOS}-${ImageVersion}" >> "$GITHUB_OUTPUT"
+
+    - id: cache
+      uses: actions/cache@v4
+      with:
+        path: ~/ffmpeg-apt
+        key: ${{ steps.key.outputs.key }}
+
+    # Recommended packages are left out: the tests need the ffmpeg binary
+    # only, and they add ~90 packages (GTK, systemd bits) to download.
+    - if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        sudo apt-get update -o Acquire::Retries=3
+        sudo apt-get install -y --no-install-recommends --download-only -o Acquire::Retries=3 ffmpeg
+        mkdir -p ~/ffmpeg-apt/archives ~/ffmpeg-apt/lists
+        cp /var/cache/apt/archives/*.deb ~/ffmpeg-apt/archives/
+        # The index files only: `lock` and `partial/` are root-only and not needed.
+        sudo find /var/lib/apt/lists -maxdepth 1 -type f ! -name lock -exec cp -t "$HOME/ffmpeg-apt/lists" {} +
+        sudo chown -R "$(id -u):$(id -g)" ~/ffmpeg-apt
+
+    # --no-download: everything comes from the restored lists and .debs, so
+    # this step never contacts the mirror.
+    - shell: bash
+      run: |
+        sudo rm -rf /var/lib/apt/lists
+        sudo mkdir -p /var/lib/apt/lists/partial
+        sudo cp ~/ffmpeg-apt/lists/* /var/lib/apt/lists/
+        sudo cp ~/ffmpeg-apt/archives/*.deb /var/cache/apt/archives/
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --no-download ffmpeg
+        ffmpeg -version | head -1

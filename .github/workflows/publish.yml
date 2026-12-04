@@ -25,7 +25,7 @@ jobs:
 
       # ffmpeg is a runtime dependency for Argo's tests (boundary frame
       # extraction, shader pre-render). Ubuntu runners don't ship it.
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: ./.github/actions/setup-ffmpeg
 
       - run: npm install
 
