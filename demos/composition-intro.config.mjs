@@ -1,4 +1,4 @@
-import { defineConfig } from '@argo-video/cli';
+import { defineConfig } from '@bhurghundii/nemo';
 
 // Composition demo — renders compositions/intro.html as a single Argo scene.
 // Demonstrates the renderComposition primitive without involving any

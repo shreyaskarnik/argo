@@ -1,5 +1,5 @@
 /**
- * argo preview (no args) — multi-demo dashboard.
+ * nemo preview (no args) — multi-demo dashboard.
  *
  * Shows a landing page listing all discovered demos with status indicators,
  * thumbnails (if MP4 exists), and links to individual preview pages.
@@ -138,9 +138,9 @@ function renderDashboardHTML(statuses: DemoStatus[], port: number): string {
 
   <div class="summary">
     <strong>Quick commands:</strong><br>
-    <span class="cmd">argo pipeline &lt;demo&gt;</span> — Build a single demo<br>
-    <span class="cmd">argo pipeline --all</span> — Build all demos<br>
-    <span class="cmd">argo preview &lt;demo&gt;</span> — Preview a specific demo
+    <span class="cmd">nemo pipeline &lt;demo&gt;</span> — Build a single demo<br>
+    <span class="cmd">nemo pipeline --all</span> — Build all demos<br>
+    <span class="cmd">nemo preview &lt;demo&gt;</span> — Preview a specific demo
   </div>
 </body>
 </html>`;

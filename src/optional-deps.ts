@@ -8,7 +8,7 @@
  *
  * The correct command differs by how Argo itself was installed:
  *
- * - project (`npm i -D @argo-video/cli`): npm hoists the engine's own
+ * - project (`npm i -D @bhurghundii/nemo`): npm hoists the engine's own
  *   transitive deps to the project root, where Argo can resolve them.
  * - global (`npm i -g`): each global install is its own tree with no
  *   hoisting between them. `npm i -g kokoro-js` alone leaves
@@ -24,7 +24,7 @@ import { dirname, join, sep } from 'node:path';
 
 export type InstallMode = 'project' | 'global' | 'npx';
 
-const PKG_NAME = '@argo-video/cli';
+const PKG_NAME = '@bhurghundii/nemo';
 
 /** `kokoro-js@1` -> `kokoro-js`. Install lists carry version ranges for the
  *  user to paste; resolution and error text want the bare name.
@@ -133,7 +133,7 @@ let cachedMode: InstallMode | null = null;
 /** Where is this copy of Argo installed from? Cached per process.
  *
  *  npx unpacks into `~/.npm/_npx/<hash>/`, which is unambiguous. Otherwise
- *  ask the real resolver: does the user's project resolve `@argo-video/cli`
+ *  ask the real resolver: does the user's project resolve `@bhurghundii/nemo`
  *  to the very copy now running? If so, `npm i <engine>` lands somewhere
  *  this process can see it, which is what makes the hint correct.
  *
@@ -195,7 +195,7 @@ export function installCommand(spec: OptionalDepSpec, mode = detectInstallMode()
       return `npm i -g ${spec.global.join(' ')}`;
     case 'npx': {
       const pkgs = [PKG_NAME, ...spec.global].map((p) => `-p ${p}`).join(' ');
-      return `npx ${pkgs} -- argo <command>`;
+      return `npx ${pkgs} -- nemo <command>`;
     }
     case 'project':
       return `npm i ${spec.project.join(' ')}`;
@@ -244,7 +244,7 @@ export async function importOptional<T>(load: () => Promise<T>, spec: OptionalDe
 }
 
 /** Is the optional package for `spec` resolvable right now? Used by
- *  `argo doctor` to report engine availability without loading anything.
+ *  `nemo doctor` to report engine availability without loading anything.
  *
  *  Only a genuine module-not-found means "absent". A corrupt manifest or a
  *  broken `exports` map throws a different code and must not be reported as
@@ -255,7 +255,7 @@ export async function importOptional<T>(load: () => Promise<T>, spec: OptionalDe
  *  `package.json` (`ERR_INVALID_PACKAGE_CONFIG`) and an `exports` map with no
  *  matching condition throws `ERR_PACKAGE_PATH_NOT_EXPORTED`. Neither may
  *  escape. `importOptional` calls this from inside a `catch`, where a throw
- *  would replace the real import failure, and `argo doctor` is the command a
+ *  would replace the real import failure, and `nemo doctor` is the command a
  *  user runs precisely because their install is half-broken. */
 export function isDepInstalled(spec: OptionalDepSpec): boolean {
   try {

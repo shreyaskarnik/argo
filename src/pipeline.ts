@@ -211,7 +211,7 @@ export async function runPipeline(
   } catch (err) {
     throw new Error(
       `Failed to parse timing file at ${timingPath}: ${(err as Error).message}. ` +
-      `The file may be corrupt from an interrupted recording. Try re-running: argo record ${demoName}`
+      `The file may be corrupt from an interrupted recording. Try re-running: nemo record ${demoName}`
     );
   }
 

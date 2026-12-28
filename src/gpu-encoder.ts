@@ -85,7 +85,7 @@ function envEncoderOverride(): EncoderPreference | undefined {
  * any other value → disabled.
  *
  * Prefer `resolveEncoder()` for new code — it accepts an explicit caller
- * preference so paths like `argo pipeline` (quality-first) and `argo preview`
+ * preference so paths like `nemo pipeline` (quality-first) and `nemo preview`
  * (speed-first) can pick different defaults.
  */
 export function isGpuEncodingEnabled(): boolean {

@@ -31,8 +31,8 @@ async function writeIfMissing(filePath: string, content: string): Promise<boolea
   }
 }
 
-const EXAMPLE_DEMO = `import { test } from '@argo-video/cli';
-import { showOverlay, withOverlay } from '@argo-video/cli';
+const EXAMPLE_DEMO = `import { test } from '@bhurghundii/nemo';
+import { showOverlay, withOverlay } from '@bhurghundii/nemo';
 
 test('example', async ({ page, narration }) => {
   await page.goto('/');
@@ -84,7 +84,7 @@ const EXAMPLE_SCENES = JSON.stringify(
   2,
 ) + '\n';
 
-const ARGO_CONFIG = `import { defineConfig } from '@argo-video/cli';
+const ARGO_CONFIG = `import { defineConfig } from '@bhurghundii/nemo';
 
 export default defineConfig({
   baseURL: 'http://localhost:3000',
@@ -155,8 +155,8 @@ export async function init(cwd: string = process.cwd()): Promise<void> {
 
   console.log('\nArgo initialized! Next steps:');
   console.log('  1. Edit demos/example.demo.ts');
-  console.log('  2. Run: npx argo record example');
-  console.log('  3. Run: npx argo pipeline example');
+  console.log('  2. Run: npx nemo record example');
+  console.log('  3. Run: npx nemo pipeline example');
   printEngineHintIfMissing();
 }
 
@@ -172,7 +172,7 @@ function printEngineHintIfMissing(): void {
   console.log('\nNo TTS engine is installed yet. Pick one:');
   console.log(`  local, no API key:  ${installCommand(KOKORO_DEP, 'project')}`);
   console.log(`  cloud, needs a key: ${installCommand(OPENAI_DEP, 'project')}`);
-  console.log('  see all engines:    npx argo doctor');
+  console.log('  see all engines:    npx nemo doctor');
 }
 
 export interface InitFromOptions {
@@ -240,7 +240,7 @@ export async function initFrom(options: InitFromOptions): Promise<void> {
   console.log('\nNext steps:');
   console.log(`  1. Fill in scenes manifest: demos/${demoName}.scenes.json`);
   console.log(`     (use _hint fields as context, then remove them)`);
-  console.log(`  2. Run: npx argo pipeline ${demoName}`);
+  console.log(`  2. Run: npx nemo pipeline ${demoName}`);
   console.log(`\nTip: Ask your LLM to "flesh out the scenes for ${demoName}" — it can`);
   console.log('read the _hint fields and write natural narration text for each scene.');
 }

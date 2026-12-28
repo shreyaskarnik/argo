@@ -1,5 +1,5 @@
 /**
- * argo preview — browser-based replay viewer for iterating on voiceover,
+ * nemo preview — browser-based replay viewer for iterating on voiceover,
  * overlays, and timing without re-recording.
  *
  * Serves a local web page that plays a seekable preview video (preferring MP4
@@ -12,6 +12,7 @@ import { execFile, spawnSync } from 'node:child_process';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { readFileSync, existsSync, readdirSync, writeFileSync, statSync, createReadStream, unlinkSync, mkdirSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { renderTemplate, isZoneTemplateCue } from './overlays/templates.js';
 import { alignClips, schedulePlacements, type ClipInfo, type Placement, type SceneTiming } from './tts/align.js';
 import { ClipCache, type ManifestEntry } from './tts/cache.js';
@@ -326,7 +327,7 @@ function loadPreviewData(
   // Required files
   const timingPath = join(demoDir, '.timing.json');
   if (!existsSync(timingPath)) {
-    throw new Error(`No timing data found at ${timingPath}. Run 'argo pipeline ${demoName}' first.`);
+    throw new Error(`No timing data found at ${timingPath}. Run 'nemo pipeline ${demoName}' first.`);
   }
   const rawTiming = readJsonFile<Record<string, number>>(timingPath, {});
 
@@ -570,9 +571,13 @@ function refreshPreviewAudioArtifacts(
   };
 }
 
+// Run this package's own CLI rather than `npx nemo`: when the bin is not linked,
+// npx would fall back to the unrelated `nemo` package on npm.
+const CLI_PATH = fileURLToPath(new URL('../bin/nemo.js', import.meta.url));
+
 async function runPreviewTtsGenerate(manifestPath: string): Promise<void> {
   await new Promise<void>((resolve, reject) => {
-    execFile('npx', ['argo', 'tts', 'generate', manifestPath], {
+    execFile(process.execPath, [CLI_PATH, 'tts', 'generate', manifestPath], {
       env: process.env,
     }, (err, stdout, stderr) => {
       if (err) {
@@ -622,7 +627,7 @@ export async function startPreviewServer(options: PreviewOptions): Promise<{ url
   }
   if (!videoPath || !existsSync(videoPath)) {
     throw new Error(
-      `No recording found for '${demoName}'. Run 'argo pipeline ${demoName}' or 'argo import' first.`
+      `No recording found for '${demoName}'. Run 'nemo pipeline ${demoName}' or 'nemo import' first.`
     );
   }
   const ext = videoPath.slice(videoPath.lastIndexOf('.'));
@@ -900,7 +905,7 @@ export async function startPreviewServer(options: PreviewOptions): Promise<{ url
         res.writeHead(200, { 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked' });
         try {
           await new Promise<void>((resolve, reject) => {
-            const child = execFile('npx', ['argo', 'pipeline', demoName], {
+            const child = execFile(process.execPath, [CLI_PATH, 'pipeline', demoName], {
               env: process.env,
             }, (err, stdout, stderr) => {
               if (err) reject(new Error(stderr || stdout || err.message));
@@ -1121,7 +1126,7 @@ export async function startPreviewServer(options: PreviewOptions): Promise<{ url
             });
           }
 
-          // Export — use full config so output matches argo pipeline
+          // Export — use full config so output matches nemo pipeline
           await exportVideo({
             demoName,
             argoDir,
@@ -5116,7 +5121,7 @@ if (DATA.pipelineMeta) {
   }
   document.getElementById('metadata-content').textContent = lines.join('\\n');
 } else {
-  document.getElementById('metadata-content').textContent = 'No pipeline metadata found.\\n\\nRun argo pipeline to generate metadata.';
+  document.getElementById('metadata-content').textContent = 'No pipeline metadata found.\\n\\nRun nemo pipeline to generate metadata.';
 }
 
 // ─── Background Music (MusicGen via Transformers.js) ───────────────────────

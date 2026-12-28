@@ -47,7 +47,7 @@ describe('resolveHfBlockCues', () => {
   });
 
   // The manifest is read by pipeline, export and preview, none of which run
-  // `argo validate`, so the resolver is the first place these can be caught.
+  // `nemo validate`, so the resolver is the first place these can be caught.
   it('skips a cue whose name would escape blocksDir', () => {
     const cues = resolveHfBlockCues(
       [{ scene: 'intro', overlay: { type: 'hf-block', name: '../../etc/x' } }],
@@ -110,6 +110,6 @@ describeWithCapability(await canLaunchChromium(), 'a Chromium binary')('renderHf
     await expect(renderHfBlocks({
       cues: [{ name: 'nope', params: undefined, fit: 'cover', holdLastFrame: false, startMs: 0, endMs: 1000 }],
       blocksDir: join(tmp, 'blocks'), cacheDir: join(tmp, 'cache'), fps: 10,
-    })).rejects.toThrow(/argo add nope/);
+    })).rejects.toThrow(/nemo add nope/);
   });
 });

@@ -1,4 +1,4 @@
-import { defineConfig } from '@argo-video/cli';
+import { defineConfig } from '@bhurghundii/nemo';
 
 export default defineConfig({
   baseURL: 'http://127.0.0.1:8976',
@@ -38,7 +38,7 @@ export default defineConfig({
     outputHeight: 2160,
     transition: { type: 'shader', shader: 'crosswarp', durationMs: 1200 },
     // speedRamp: { gapSpeed: 2.0, minGapMs: 600 },  // disabled for now — conflicts with transitions
-    // formats: ['gif'],  // too long for GIF — use argo clip for scene-level GIFs
+    // formats: ['gif'],  // too long for GIF — use nemo clip for scene-level GIFs
     audio: { loudnorm: true },
     watermark: {
       src: 'assets/logo-watermark.png',

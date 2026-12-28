@@ -150,7 +150,7 @@ async function stubPreviewMedia(page: Page, durationSec = 9): Promise<void> {
   }, durationSec);
 }
 
-describePreviewE2E('E2E: argo preview', () => {
+describePreviewE2E('E2E: nemo preview', () => {
   let workDir: string;
   let browser: Browser;
   let closeServer: (() => void) | undefined;

@@ -54,7 +54,7 @@ function loadSceneDurations(): Record<string, number> | undefined {
 export const test = base.extend<{ narration: NarrationTimeline }>({
   narration: async ({}, use, testInfo) => {
     // Auto-discover overlay manifest when running from VS Code or standalone
-    // Playwright (without argo pipeline setting ARGO_OVERLAYS_PATH).
+    // Playwright (without nemo pipeline setting ARGO_OVERLAYS_PATH).
     // Uses the test file basename (e.g., showcase.demo.ts → showcase) rather
     // than testInfo.title, since titles can be anything ("Showcase demo", etc.)
     const pipelineOverlayPath = process.env.ARGO_OVERLAYS_PATH;

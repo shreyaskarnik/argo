@@ -40,10 +40,10 @@ export async function validateDemo(options: ValidateOptions): Promise<ValidateRe
   const scriptContent = readFileSync(scriptPath, 'utf-8');
 
   // Check import (single or double quotes)
-  if (!scriptContent.includes("@argo-video/cli")) {
+  if (!scriptContent.includes("@bhurghundii/nemo")) {
     errors.push(
-      `Demo script does not import from '@argo-video/cli'. ` +
-      `Use: import { test } from '@argo-video/cli'`
+      `Demo script does not import from '@bhurghundii/nemo'. ` +
+      `Use: import { test } from '@bhurghundii/nemo'`
     );
   }
 
@@ -132,7 +132,7 @@ export async function validateDemo(options: ValidateOptions): Promise<ValidateRe
                 if (!existsSync(componentFile)) {
                   errors.push(
                     `Scene "${entry.scene}" overlay: ${ov.type} "${ov.name}" is not installed ` +
-                      `(missing ${componentFile}). Run: argo add ${ov.name}`,
+                      `(missing ${componentFile}). Run: nemo add ${ov.name}`,
                   );
                 }
               }

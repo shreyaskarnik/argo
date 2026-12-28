@@ -70,7 +70,7 @@ describe('installCommand', () => {
       'npx composes packages onto the invocation',
       OPENAI_DEP,
       'npx',
-      'npx -p @argo-video/cli -p openai -- argo <command>',
+      'npx -p @bhurghundii/nemo -p openai -- nemo <command>',
     ],
   ];
 
@@ -197,7 +197,7 @@ describe('isDepInstalled', () => {
     // `ERR_PACKAGE_PATH_NOT_EXPORTED`, which is what an interrupted or
     // mis-published install looks like. Answering "not installed" there would
     // tell the user to reinstall something they already have, and throwing
-    // would take down `argo doctor`, the command they ran to diagnose it.
+    // would take down `nemo doctor`, the command they ran to diagnose it.
     const FIXTURE = join(SRC_DIR, 'node_modules', 'argo-broken-exports-fixture');
 
     beforeAll(() => {
@@ -231,7 +231,7 @@ describe('detectInstallMode', () => {
   beforeEach(() => resetInstallModeCache());
 
   it('reports project mode when running from the source checkout', () => {
-    // Both probes resolve `@argo-video/cli` to this repo's own `dist/`, via
+    // Both probes resolve `@bhurghundii/nemo` to this repo's own `dist/`, via
     // Node's self-reference (the root manifest has both `name` and `exports`),
     // so they match and the mode is project. Not the `selfEntry === null`
     // branch, which a source checkout cannot reach for the same reason.
@@ -242,7 +242,7 @@ describe('detectInstallMode', () => {
   // self-reference above always wins for Argo's own name, so no fixture under
   // `src/node_modules` can shadow it, and reproducing it needs a real
   // installed consumer tree with a broken `exports` map. Verified by hand
-  // there instead: `argo doctor` prints its table rather than exiting 1.
+  // there instead: `nemo doctor` prints its table rather than exiting 1.
 
   it('caches the result instead of recomputing', () => {
     const first = detectInstallMode();

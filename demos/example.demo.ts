@@ -1,5 +1,5 @@
-import { test } from '@argo-video/cli';
-import { showCaption, withCaption } from '@argo-video/cli';
+import { test } from '@bhurghundii/nemo';
+import { showCaption, withCaption } from '@bhurghundii/nemo';
 
 test('example', async ({ page, narration }) => {
   await page.goto('/');

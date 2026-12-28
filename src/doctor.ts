@@ -89,7 +89,7 @@ export async function runDoctor(cwd: string = process.cwd()): Promise<CheckResul
       if (existsSync(config.demosDir)) {
         results.push({ name: 'demosDir', status: 'ok', message: config.demosDir });
       } else {
-        results.push({ name: 'demosDir', status: 'warn', message: `${config.demosDir} does not exist — run: npx argo init` });
+        results.push({ name: 'demosDir', status: 'warn', message: `${config.demosDir} does not exist — run: npx nemo init` });
       }
 
       // thumbnail
@@ -113,7 +113,7 @@ export async function runDoctor(cwd: string = process.cwd()): Promise<CheckResul
       results.push({ name: 'config/load', status: 'fail', message: (err as Error).message });
     }
   } else {
-    results.push({ name: 'config', status: 'warn', message: 'No config file found — run: npx argo init' });
+    results.push({ name: 'config', status: 'warn', message: 'No config file found — run: npx nemo init' });
   }
 
   results.push(...checkEngines());

@@ -177,7 +177,7 @@ export function renderTemplate(cue: OverlayCue, theme: BackgroundTheme = 'dark')
       if (!isValidBlockName(cue.block)) {
         throw new Error(
           `Overlay references unknown block "${cue.block}". ` +
-          `Check the block name against src/blocks/ or run \`argo validate <demo>\`.`,
+          `Check the block name against src/blocks/ or run \`nemo validate <demo>\`.`,
         );
       }
       const block = getBlock(cue.block);

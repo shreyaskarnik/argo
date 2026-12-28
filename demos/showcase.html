@@ -47,7 +47,7 @@
 
     html {
       font-size: 16px;
-      /* Smooth-scroll + scroll-snap removed for argo recordings — they leave
+      /* Smooth-scroll + scroll-snap removed for nemo recordings — they leave
        * the page visually catching up after scrollIntoView resolves, putting
        * the next scene's audio ahead of its visible content. Keep instant
        * scroll for deterministic frame capture. */
@@ -976,7 +976,7 @@
         <div class="terminal-body">
           <div class="terminal-line">
             <span class="terminal-prompt">$</span>
-            <span><span class="cmd-name">npx</span> <span class="cmd-sub">argo</span> <span class="cmd-sub">pipeline</span> <span class="cmd-arg">showcase</span></span>
+            <span><span class="cmd-name">npx</span> <span class="cmd-sub">nemo</span> <span class="cmd-sub">pipeline</span> <span class="cmd-arg">showcase</span></span>
           </div>
           <div class="terminal-meta">
             <div class="meta-card">
@@ -1004,27 +1004,27 @@
       <div class="steps-grid">
         <div class="feature-card" id="step-init" data-demo-target="step-init">
           <div class="feature-kicker">01</div>
-          <h3 class="feature-name"><span class="inline-code">argo init</span> scaffolds the path</h3>
+          <h3 class="feature-name"><span class="inline-code">nemo init</span> scaffolds the path</h3>
           <p class="feature-desc">Config, demo script, and manifest in one pass.</p>
-          <span class="feature-tag">npx argo init</span>
+          <span class="feature-tag">npx nemo init</span>
         </div>
         <div class="feature-card" id="step-from" data-demo-target="step-from">
           <div class="feature-kicker">02</div>
           <h3 class="feature-name"><span class="inline-code">init --from</span> converts tests</h3>
           <p class="feature-desc">Convert an existing spec — keep selectors, add narration.</p>
-          <span class="feature-tag">npx argo init --from tests/checkout.spec.ts</span>
+          <span class="feature-tag">npx nemo init --from tests/checkout.spec.ts</span>
         </div>
         <div class="feature-card" id="step-pipeline" data-demo-target="step-pipeline">
           <div class="feature-kicker">03</div>
           <h3 class="feature-name">One pipeline, many artifacts</h3>
           <p class="feature-desc">TTS, recording, alignment, subtitles, chapters, and export in one command.</p>
-          <span class="feature-tag">argo pipeline showcase</span>
+          <span class="feature-tag">nemo pipeline showcase</span>
         </div>
         <div class="feature-card" id="step-import" data-demo-target="step-import">
           <div class="feature-kicker">04</div>
-          <h3 class="feature-name"><span class="inline-code">argo import</span> any recording</h3>
+          <h3 class="feature-name"><span class="inline-code">nemo import</span> any recording</h3>
           <p class="feature-desc">Import a screen recording, add scenes in preview, export with voiceover and overlays.</p>
-          <span class="feature-tag">argo import recording.mp4</span>
+          <span class="feature-tag">nemo import recording.mp4</span>
         </div>
       </div>
 
@@ -1140,7 +1140,7 @@
         <div class="feature-card" id="preview-command" data-demo-target="preview-command">
           <div class="feature-kicker">Editor</div>
           <h3 class="feature-name">The same showcase becomes the edit bay</h3>
-          <span class="feature-tag">npx argo preview showcase</span>
+          <span class="feature-tag">npx nemo preview showcase</span>
         </div>
         <div class="feature-card" id="preview-drag" data-demo-target="preview-drag">
           <div class="feature-kicker">Drag-to-Snap</div>
@@ -1407,7 +1407,7 @@
       <div class="features-grid">
         <div class="feature-card" id="ops-batch" data-demo-target="ops-batch">
           <div class="feature-kicker">Batch</div>
-          <h3 class="feature-name"><span class="inline-code">argo pipeline --all</span></h3>
+          <h3 class="feature-name"><span class="inline-code">nemo pipeline --all</span></h3>
           <p class="feature-desc">Run every demo and fail the batch when any path breaks.</p>
         </div>
         <div class="feature-card" id="ops-dashboard" data-demo-target="ops-dashboard">
@@ -1446,9 +1446,9 @@
         </div>
         <div class="code-body">
 <pre id="demo-script-code"><code><span class="syn-comment">// That's it. That's the whole demo.</span>
-<span class="syn-kw">import</span> <span class="syn-punc">{ </span><span class="syn-obj">test</span><span class="syn-punc"> }</span> <span class="syn-kw">from</span> <span class="syn-str">'<span class="syn-pkg">@argo-video/cli</span>'</span><span class="syn-punc">;</span>
-<span class="syn-kw">import</span> <span class="syn-punc">{ </span><span class="syn-obj">showOverlay</span><span class="syn-punc">, </span><span class="syn-obj">spotlight</span><span class="syn-punc">, </span><span class="syn-obj">showConfetti</span><span class="syn-punc"> }</span> <span class="syn-kw">from</span> <span class="syn-str">'<span class="syn-pkg">@argo-video/cli</span>'</span><span class="syn-punc">;</span>
-<span class="syn-kw">import</span> <span class="syn-punc">{ </span><span class="syn-obj">cursorHighlight</span> <span class="syn-punc">}</span> <span class="syn-kw">from</span> <span class="syn-str">'<span class="syn-pkg">@argo-video/cli</span>'</span><span class="syn-punc">;</span>
+<span class="syn-kw">import</span> <span class="syn-punc">{ </span><span class="syn-obj">test</span><span class="syn-punc"> }</span> <span class="syn-kw">from</span> <span class="syn-str">'<span class="syn-pkg">@bhurghundii/nemo</span>'</span><span class="syn-punc">;</span>
+<span class="syn-kw">import</span> <span class="syn-punc">{ </span><span class="syn-obj">showOverlay</span><span class="syn-punc">, </span><span class="syn-obj">spotlight</span><span class="syn-punc">, </span><span class="syn-obj">showConfetti</span><span class="syn-punc"> }</span> <span class="syn-kw">from</span> <span class="syn-str">'<span class="syn-pkg">@bhurghundii/nemo</span>'</span><span class="syn-punc">;</span>
+<span class="syn-kw">import</span> <span class="syn-punc">{ </span><span class="syn-obj">cursorHighlight</span> <span class="syn-punc">}</span> <span class="syn-kw">from</span> <span class="syn-str">'<span class="syn-pkg">@bhurghundii/nemo</span>'</span><span class="syn-punc">;</span>
 
 <span class="syn-fn">test</span><span class="syn-punc">(</span><span class="syn-str">'launch-day'</span><span class="syn-punc">, </span><span class="syn-kw">async</span> <span class="syn-punc">({ </span><span class="syn-obj">page</span><span class="syn-punc">, </span><span class="syn-obj">narration</span><span class="syn-punc"> }) =&gt; {</span>
   <span class="syn-kw">await</span> <span class="syn-obj">page</span><span class="syn-punc">.</span><span class="syn-fn">goto</span><span class="syn-punc">(</span><span class="syn-str">'/'</span><span class="syn-punc">);</span>
@@ -1483,7 +1483,7 @@
         <div class="terminal-body">
           <div class="terminal-line">
             <span class="terminal-prompt">$</span>
-            <span><span class="cmd-name">npm</span> <span class="cmd-sub">i</span> <span class="cmd-sub">-D</span> <span class="cmd-arg">@argo-video/cli</span> <span class="cmd-sub">&amp;&amp;</span> <span class="cmd-name">npx</span> <span class="cmd-sub">argo</span> <span class="cmd-sub">init</span></span>
+            <span><span class="cmd-name">npm</span> <span class="cmd-sub">i</span> <span class="cmd-sub">-D</span> <span class="cmd-arg">@bhurghundii/nemo</span> <span class="cmd-sub">&amp;&amp;</span> <span class="cmd-name">npx</span> <span class="cmd-sub">argo</span> <span class="cmd-sub">init</span></span>
           </div>
         </div>
       </div>

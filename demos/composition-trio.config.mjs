@@ -1,4 +1,4 @@
-import { defineConfig } from '@argo-video/cli';
+import { defineConfig } from '@bhurghundii/nemo';
 
 // Stable chromium config — apple-money-count and blue-sweater-intro-video
 // are GSAP-only blocks, no html-in-canvas / WebGL / GLTF dependency.

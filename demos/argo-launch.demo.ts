@@ -6,15 +6,15 @@
 //   3. argo-launch-outro composition (3s, hand-rolled)
 //
 // Total ~15s. Demonstrates the crossover seam: composition scenes book-end
-// a real Playwright recording in a single argo pipeline invocation.
+// a real Playwright recording in a single nemo pipeline invocation.
 //
 // Prerequisite: showcase server running —
 //   python3 -m http.server 8976 --directory demos
 //
 // Run: BASE_URL=http://127.0.0.1:8976 \
-//   npx argo pipeline argo-launch --config demos/argo-launch.config.mjs
-import { test } from '@argo-video/cli';
-import { renderComposition, spotlight, focusRing, resetCamera } from '@argo-video/cli';
+//   npx nemo pipeline argo-launch --config demos/argo-launch.config.mjs
+import { test } from '@bhurghundii/nemo';
+import { renderComposition, spotlight, focusRing, resetCamera } from '@bhurghundii/nemo';
 
 test('argo-launch', async ({ page, narration }) => {
   test.setTimeout(120_000);

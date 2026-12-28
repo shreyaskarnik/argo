@@ -4,13 +4,13 @@
     {
       "id": 0,
       "prompt": "I have a Next.js app running on localhost:3000 with a signup flow (landing page -> click 'Get Started' -> fill in email/password -> click 'Create Account' -> see dashboard). Create an Argo demo video that walks through this signup flow with voiceover narration and some nice overlays.",
-      "expected_output": "A complete demo script (*.demo.ts) and a unified scenes manifest (*.scenes.json) with voiceover text and overlay cues per scene. Should import from @argo-video/cli, use narration.mark() for each scene, use narration.durationFor() for timing, and include showOverlay/withOverlay calls.",
+      "expected_output": "A complete demo script (*.demo.ts) and a unified scenes manifest (*.scenes.json) with voiceover text and overlay cues per scene. Should import from @bhurghundii/nemo, use narration.mark() for each scene, use narration.durationFor() for timing, and include showOverlay/withOverlay calls.",
       "files": []
     },
     {
       "id": 1,
       "prompt": "I'm trying to run my argo demo but getting 'No timing file found' after the record step. My demo script imports test from '@playwright/test' and I have narration.mark() calls. The pipeline runs but export fails. What's wrong and how do I fix it?",
-      "expected_output": "Should identify the root cause: importing test from @playwright/test instead of @argo-video/cli. The Argo fixture provides the narration object - the Playwright import won't have it. Should suggest changing the import to '@argo-video/cli'.",
+      "expected_output": "Should identify the root cause: importing test from @playwright/test instead of @bhurghundii/nemo. The Argo fixture provides the narration object - the Playwright import won't have it. Should suggest changing the import to '@bhurghundii/nemo'.",
       "files": []
     },
     {
@@ -28,7 +28,7 @@
     {
       "id": 4,
       "prompt": "I have a Playwright e2e test at tests/checkout.spec.ts that tests our checkout flow. I want to turn it into an Argo demo video. The test has test.step() calls for 'Add to cart', 'Enter shipping', 'Enter payment', and 'Confirm order'. Can you convert it?",
-      "expected_output": "Should use `npx argo init --from tests/checkout.spec.ts` to auto-convert. Should explain the post-conversion workflow: fill in voiceover text using _hint fields, add camera effects with durationFor(), refine overlay placeholders, add test.setTimeout(), apply phonetic fixes if using Kokoro, validate, then run pipeline.",
+      "expected_output": "Should use `npx nemo init --from tests/checkout.spec.ts` to auto-convert. Should explain the post-conversion workflow: fill in voiceover text using _hint fields, add camera effects with durationFor(), refine overlay placeholders, add test.setTimeout(), apply phonetic fixes if using Kokoro, validate, then run pipeline.",
       "files": []
     },
     {
@@ -39,8 +39,8 @@
     },
     {
       "id": 6,
-      "prompt": "I already ran `argo pipeline my-demo` and got a video, but I want to tweak some of the voiceover wording and change an overlay from lower-third to headline-card. Do I need to re-record the whole thing?",
-      "expected_output": "Should recommend `argo preview my-demo` for iterating without re-recording. Explain that preview provides editable voiceover text/voice/speed, editable overlay type and content, per-scene TTS regeneration, and a Save button. Only re-run pipeline when the demo script itself changes.",
+      "prompt": "I already ran `nemo pipeline my-demo` and got a video, but I want to tweak some of the voiceover wording and change an overlay from lower-third to headline-card. Do I need to re-record the whole thing?",
+      "expected_output": "Should recommend `nemo preview my-demo` for iterating without re-recording. Explain that preview provides editable voiceover text/voice/speed, editable overlay type and content, per-scene TTS regeneration, and a Save button. Only re-run pipeline when the demo script itself changes.",
       "files": []
     },
     {

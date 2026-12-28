@@ -2,8 +2,8 @@
 // composition scenes — no recorded app — to validate the primitive in
 // isolation. Real demos will mix recorded scenes with composition scenes
 // (intros, outros, device frames around the recording).
-import { test } from '@argo-video/cli';
-import { renderComposition } from '@argo-video/cli';
+import { test } from '@bhurghundii/nemo';
+import { renderComposition } from '@bhurghundii/nemo';
 
 test('composition-intro', async ({ page, narration }) => {
   test.setTimeout(30_000);

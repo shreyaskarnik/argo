@@ -100,7 +100,7 @@ export interface CustomBlockCue {
 
 export interface HfComponentCue {
   type: 'hf-component';
-  /** Installed component name under blocksDir (see `argo add`). */
+  /** Installed component name under blocksDir (see `nemo add`). */
   name: string;
   /** CSS custom property overrides, e.g. { '--vignette-size': '40%' }. */
   params?: Record<string, string>;
@@ -114,7 +114,7 @@ export interface HfComponentCue {
 
 export interface HfBlockCue {
   type: 'hf-block';
-  /** Installed block name under blocksDir (see `argo add`). */
+  /** Installed block name under blocksDir (see `nemo add`). */
   name: string;
   /** Block-specific param overrides passed through to the pre-render step. */
   params?: Record<string, string>;

@@ -79,7 +79,7 @@
     "text": "So here is the thesis. This is not just a Playwright video. It is cinematic choreography: carefully crafted with Playwright, composed via Hyper Frames. Argo directs; the catalog performs. Better together.",
     "overlay": {
       "type": "callout",
-      "text": "argo add vignette grain-overlay data-chart logo-outro",
+      "text": "nemo add vignette grain-overlay data-chart logo-outro",
       "placement": "top-right",
       "motion": {
         "type": "gsap",

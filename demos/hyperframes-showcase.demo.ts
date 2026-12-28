@@ -10,14 +10,14 @@
  *         components, data-chart block cutaway, edited logo-outro end card.
  *
  * Prerequisites:
- *   1. npx argo add vignette grain-overlay shimmer-sweep data-chart logo-outro (one per call)
+ *   1. npx nemo add vignette grain-overlay shimmer-sweep data-chart logo-outro (one per call)
  *   2. python3 -m http.server 8976 --directory demos
- *   3. npx tsx bin/argo.js pipeline hyperframes-showcase --config demos/hyperframes-showcase.config.mjs
+ *   3. npx tsx bin/nemo.js pipeline hyperframes-showcase --config demos/hyperframes-showcase.config.mjs
  */
-import { test } from '@argo-video/cli';
-import { showOverlay, applyComponent, showConfetti } from '@argo-video/cli';
-import { zoomTo, spotlight, focusRing, dimAround, resetCamera } from '@argo-video/cli';
-import { cursorHighlight, resetCursor } from '@argo-video/cli';
+import { test } from '@bhurghundii/nemo';
+import { showOverlay, applyComponent, showConfetti } from '@bhurghundii/nemo';
+import { zoomTo, spotlight, focusRing, dimAround, resetCamera } from '@bhurghundii/nemo';
+import { cursorHighlight, resetCursor } from '@bhurghundii/nemo';
 
 test('hyperframes-showcase', async ({ page, narration }) => {
   // 15 min: the recording is ~3.5 min of content, but a loaded machine can

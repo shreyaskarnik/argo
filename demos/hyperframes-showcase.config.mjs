@@ -1,4 +1,4 @@
-import { defineConfig } from '@argo-video/cli';
+import { defineConfig } from '@bhurghundii/nemo';
 
 export default defineConfig({
   baseURL: 'http://localhost:8976',

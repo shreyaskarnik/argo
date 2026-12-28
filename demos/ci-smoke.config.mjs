@@ -1,4 +1,4 @@
-import { defineConfig } from '@argo-video/cli';
+import { defineConfig } from '@bhurghundii/nemo';
 
 // CI smoke config — exercises the cross-browser robustness fixes:
 //   * captureMode: 'jpeg-stitch' auto-downgrades to 'webm' on non-chromium

@@ -206,7 +206,7 @@ export function resolveHfBlockCues(rawManifest: unknown[], placements: Placement
     if (ov.type !== 'hf-block' || typeof ov.name !== 'string') continue;
 
     // Pipeline, export and preview read the manifest without running
-    // `argo validate`, so check here too. A name is joined onto blocksDir, and
+    // `nemo validate`, so check here too. A name is joined onto blocksDir, and
     // a malformed fit becomes `scale=NaN:NaN` that ffmpeg rejects only after
     // TTS and recording have already run. Skip with a warning, like the
     // missing-placement case below.
@@ -282,7 +282,7 @@ export async function renderHfBlocks(opts: RenderHfBlocksOptions): Promise<Rende
       const blockHtmlPath = join(blockDir, `${cue.name}.html`);
       if (!existsSync(blockHtmlPath)) {
         throw new Error(
-          `hf-block "${cue.name}" is not installed (missing ${blockHtmlPath}). Run: argo add ${cue.name}`,
+          `hf-block "${cue.name}" is not installed (missing ${blockHtmlPath}). Run: nemo add ${cue.name}`,
         );
       }
 

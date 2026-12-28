@@ -9,9 +9,7 @@
                      |___/
 ```
 
-# @argo-video/cli
-
-[![npm version](https://img.shields.io/npm/v/@argo-video/cli)](https://www.npmjs.com/package/@argo-video/cli)
+# @bhurghundii/nemo
 
 **Turn Playwright demo scripts into polished product demo videos with AI voiceover.**
 
@@ -41,28 +39,28 @@ Write a demo script with Playwright. Add a scenes manifest. Run one command. Get
 
 ```bash
 # Install the core (about 27 MB, no TTS engine yet)
-npm i -D @argo-video/cli
+npm i -D @bhurghundii/nemo
 
 # Add the TTS engine you want. Engines are optional peer dependencies,
-# so you only pay for the one you use. Run `npx argo doctor` any time to
+# so you only pay for the one you use. Run `npx nemo doctor` any time to
 # see which engines are installed and the exact command for your setup.
 npm i kokoro-js@1        # local, free, no API key (~410 MB of ONNX runtime)
 npm i openai             # cloud, needs OPENAI_API_KEY (~20 MB)
 
 # Initialize project
-npx argo init
+npx nemo init
 
 # Edit your demo script (or convert an existing Playwright test)
 vim demos/example.demo.ts
-npx argo init --from tests/checkout.spec.ts  # auto-convert
+npx nemo init --from tests/checkout.spec.ts  # auto-convert
 
 # Run the full pipeline
-npx argo pipeline example
+npx nemo pipeline example
 
 # Or run steps individually
-npx argo record example
-npx argo tts generate demos/example.scenes.json
-npx argo export example
+npx nemo record example
+npx nemo tts generate demos/example.scenes.json
+npx nemo export example
 ```
 
 ## Writing a demo
@@ -72,8 +70,8 @@ A demo is two files: a **script** and a **scenes manifest**.
 ### Demo script (`demos/my-feature.demo.ts`)
 
 ```ts
-import { test } from '@argo-video/cli';
-import { showOverlay, withOverlay } from '@argo-video/cli';
+import { test } from '@bhurghundii/nemo';
+import { showOverlay, withOverlay } from '@bhurghundii/nemo';
 
 test('my-feature', async ({ page, narration }) => {
   await page.goto('/');
@@ -126,13 +124,13 @@ Each `scene` in the manifest maps to a `narration.mark()` call in the script. Th
 ### `argo.config.mjs`
 
 ```js
-import { defineConfig } from '@argo-video/cli';
+import { defineConfig } from '@bhurghundii/nemo';
 
 export default defineConfig({
   baseURL: 'http://localhost:3000',
   demosDir: 'demos',
   outputDir: 'videos',
-  blocksDir: 'blocks',              // where `argo add` installs hyperframes registry items (git-tracked)
+  blocksDir: 'blocks',              // where `nemo add` installs hyperframes registry items (git-tracked)
   // registry: { url: 'https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry' },
   tts: { defaultVoice: 'af_heart', defaultSpeed: 1.0 },
   video: {
@@ -177,7 +175,7 @@ helpers survive navigation; `createHumanCursor()` adds no duplicate click
 feedback.
 
 ```ts
-import { createHumanCursor, cursorHighlight, resetCursor } from '@argo-video/cli';
+import { createHumanCursor, cursorHighlight, resetCursor } from '@bhurghundii/nemo';
 
 await cursorHighlight(page, { mode: 'click' }); // Or set video.cursorHighlight to this object.
 const cursor = await createHumanCursor(page, { seed: 'my-demo', size: 30 });
@@ -203,7 +201,7 @@ Try the self-contained [pseudo-cursor demo](demos/pseudo-cursor.demo.ts):
 
 ```bash
 npm run build
-node bin/argo.js pipeline pseudo-cursor
+node bin/nemo.js pipeline pseudo-cursor
 ```
 
 It records SVG pointer travel, brief appearance/click circles, Control-key
@@ -250,7 +248,7 @@ See `demos/mobile.demo.ts` for a complete mobile demo example.
 
 ### `playwright.config.ts`
 
-Argo scaffolds this for you via `argo init`. The key settings:
+Argo scaffolds this for you via `nemo init`. The key settings:
 
 ```ts
 import { defineConfig } from '@playwright/test';
@@ -283,23 +281,23 @@ export default defineConfig({
 ## CLI
 
 ```
-argo init                          Scaffold demo files + config
-argo init --from <test>            Convert Playwright test to Argo demo
-argo record <demo>                 Record browser session
-argo tts generate <manifest>       Generate TTS clips from manifest
-argo export <demo>                 Merge video + audio to MP4
-argo pipeline <demo>               Run all steps end-to-end
-argo pipeline --all                Run pipeline for every demo in demosDir
-argo validate <demo>               Check scenes, overlays, installed components (no TTS/recording)
-argo preview <demo>                Browser-based editor for voiceover, overlays, timing
-argo preview                       Multi-demo dashboard (lists all demos with status)
-argo clip <demo> <scene>            Extract a scene clip from exported video
-argo clip <demo> <scene> --format gif  Extract as palette-optimized GIF
-argo import <video-file>           Import external video for post-production
-argo add <name>                    Install a block/component from the hyperframes registry into blocksDir
-argo add --list                    Browse available registry items (add --json for machine-readable)
-argo doctor                        Check environment (ffmpeg, Playwright, config)
-argo --config <path> <command>     Use a custom config file
+nemo init                          Scaffold demo files + config
+nemo init --from <test>            Convert Playwright test to Argo demo
+nemo record <demo>                 Record browser session
+nemo tts generate <manifest>       Generate TTS clips from manifest
+nemo export <demo>                 Merge video + audio to MP4
+nemo pipeline <demo>               Run all steps end-to-end
+nemo pipeline --all                Run pipeline for every demo in demosDir
+nemo validate <demo>               Check scenes, overlays, installed components (no TTS/recording)
+nemo preview <demo>                Browser-based editor for voiceover, overlays, timing
+nemo preview                       Multi-demo dashboard (lists all demos with status)
+nemo clip <demo> <scene>            Extract a scene clip from exported video
+nemo clip <demo> <scene> --format gif  Extract as palette-optimized GIF
+nemo import <video-file>           Import external video for post-production
+nemo add <name>                    Install a block/component from the hyperframes registry into blocksDir
+nemo add --list                    Browse available registry items (add --json for machine-readable)
+nemo doctor                        Check environment (ffmpeg, Playwright, config)
+nemo --config <path> <command>     Use a custom config file
 
 Options:
   --browser <engine>               chromium | webkit | firefox (overrides config)
@@ -307,8 +305,8 @@ Options:
   --headed                         Run browser in visible mode
   --all                            Run pipeline for all demos
   --port <number>                  Preview server port (default: auto)
-  --registry <url>                 Override the registry URL for `argo add`
-  --json                           Machine-readable output for `argo add --list`
+  --registry <url>                 Override the registry URL for `nemo add`
+  --json                           Machine-readable output for `nemo add --list`
 ```
 
 ### Overlay Blocks
@@ -354,20 +352,20 @@ Argo ships 12 curated overlay blocks for demo narratives. Reference them from `.
 | `app-showcase` | Back-eased hero entrance + slow floating icon loop |
 | `ui-3d-reveal` | Perspective tilt-to-flat reveal with a subtle wobble loop |
 
-### Catalog (`argo add`)
+### Catalog (`nemo add`)
 
 Install ready-made overlays and components from the [hyperframes](https://github.com/heygen-com/hyperframes) registry:
 
 ```bash
-argo add --list                     # browse available items
-argo add --list --json              # machine-readable
-argo add vignette                   # install into blocksDir (default: blocks/)
-argo add vignette --registry <url>  # use a different registry for one install
+nemo add --list                     # browse available items
+nemo add --list --json              # machine-readable
+nemo add vignette                   # install into blocksDir (default: blocks/)
+nemo add vignette --registry <url>  # use a different registry for one install
 ```
 
-Installed items land in `blocksDir` (default `blocks/`, git-tracked — review before committing) as `blocks/<name>/<file>` plus a `registry-item.json` sidecar recording what was fetched. Files are written byte-for-byte, including nested assets such as `assets/fonts/…`. Large assets that the registry hosts on a CDN are downloaded from their declared `https://` URL. Registry examples aren't installable via `argo add` — install those with the hyperframes CLI instead.
+Installed items land in `blocksDir` (default `blocks/`, git-tracked — review before committing) as `blocks/<name>/<file>` plus a `registry-item.json` sidecar recording what was fetched. Files are written byte-for-byte, including nested assets such as `assets/fonts/…`. Large assets that the registry hosts on a CDN are downloaded from their declared `https://` URL. Registry examples aren't installable via `nemo add` — install those with the hyperframes CLI instead.
 
-Trust model: `argo add` downloads third-party files, and a component's `<script>` runs inside the page you record. Blocks load their scripts from public CDNs (mostly jsDelivr) without integrity checks. Review installed items the same way you'd review any dependency; they're committed to git, so a diff shows exactly what arrived.
+Trust model: `nemo add` downloads third-party files, and a component's `<script>` runs inside the page you record. Blocks load their scripts from public CDNs (mostly jsDelivr) without integrity checks. Review installed items the same way you'd review any dependency; they're committed to git, so a diff shows exactly what arrived.
 
 > **Known limitation:** components are injected into the page being recorded, so relative asset URLs inside a component (for example the `hw-*` handwriting fonts) resolve against your app, not `blocksDir`. Those components install correctly but fall back to default fonts and assets. Blocks aren't affected, because they render from their own file.
 
@@ -382,7 +380,7 @@ Use an installed component full-frame via the `hf-component` overlay cue:
 Or drive it manually from the script for effects that should persist across scenes:
 
 ```ts
-import { applyComponent, removeComponent } from '@argo-video/cli';
+import { applyComponent, removeComponent } from '@bhurghundii/nemo';
 await applyComponent(page, 'grain-overlay');   // persists until removed
 await removeComponent(page, 'grain-overlay');
 ```
@@ -431,7 +429,7 @@ Every overlay supports two kinds of `motion`: a named CSS preset (`none`, `fade-
 }
 ```
 
-`GsapTween` fields: `from` / `to` / `fromTo`, `duration`, `delay`, `ease`, `stagger`, `target` (CSS selector inside the overlay root), `repeat`, `yoyo`. Allowed eases and animation vars are whitelisted; `argo validate` rejects unknown values. Raw GSAP code via `motion.raw` is off by default — enable with `overlays.allowRawGsap: true` if you need the escape hatch. GSAP ships with Argo and is injected into the recording page on demand.
+`GsapTween` fields: `from` / `to` / `fromTo`, `duration`, `delay`, `ease`, `stagger`, `target` (CSS selector inside the overlay root), `repeat`, `yoyo`. Allowed eases and animation vars are whitelisted; `nemo validate` rejects unknown values. Raw GSAP code via `motion.raw` is off by default — enable with `overlays.allowRawGsap: true` if you need the escape hatch. GSAP ships with Argo and is injected into the recording page on demand.
 
 Blocks live under `src/blocks/<name>/` — see [demos/blocks-showcase](demos/blocks-showcase.demo.ts) for a complete example.
 
@@ -440,14 +438,14 @@ Blocks live under `src/blocks/<name>/` — see [demos/blocks-showcase](demos/blo
 Argo exports Playwright fixtures and helpers for use in demo scripts:
 
 ```ts
-import { test, expect, demoType } from '@argo-video/cli';
-import { showOverlay, hideOverlay, withOverlay } from '@argo-video/cli';
-import { showConfetti } from '@argo-video/cli';
-import { spotlight, focusRing, dimAround, zoomTo, resetCamera } from '@argo-video/cli';
-import { cursorHighlight, resetCursor } from '@argo-video/cli';
-import { showCaption, hideCaption, withCaption } from '@argo-video/cli';
-import { applyComponent, removeComponent } from '@argo-video/cli';
-import { defineConfig, demosProject, engines } from '@argo-video/cli';
+import { test, expect, demoType } from '@bhurghundii/nemo';
+import { showOverlay, hideOverlay, withOverlay } from '@bhurghundii/nemo';
+import { showConfetti } from '@bhurghundii/nemo';
+import { spotlight, focusRing, dimAround, zoomTo, resetCamera } from '@bhurghundii/nemo';
+import { cursorHighlight, resetCursor } from '@bhurghundii/nemo';
+import { showCaption, hideCaption, withCaption } from '@bhurghundii/nemo';
+import { applyComponent, removeComponent } from '@bhurghundii/nemo';
+import { defineConfig, demosProject, engines } from '@bhurghundii/nemo';
 ```
 
 | Export | Description |
@@ -471,7 +469,7 @@ import { defineConfig, demosProject, engines } from '@argo-video/cli';
 | `showCaption(page, scene, text, durationMs)` | Show a simple text caption |
 | `withCaption(page, scene, text, action)` | Show caption during an async action |
 | `hideCaption(page)` | Remove caption |
-| `applyComponent(page, name, opts?)` | Inject an installed hyperframes component (`argo add`) full-frame; persists until removed. `opts: { params?, blocksDir? }` |
+| `applyComponent(page, name, opts?)` | Inject an installed hyperframes component (`nemo add`) full-frame; persists until removed. `opts: { params?, blocksDir? }` |
 | `removeComponent(page, name)` | Remove a component applied via `applyComponent` |
 | `narration.mark(scene)` | Record a scene timestamp |
 | `narration.durationFor(scene, opts?)` | Compute hold duration from TTS clip length (remaining time from now) |
@@ -497,7 +495,7 @@ choco install ffmpeg       # Windows
 1. **TTS** — Generates WAV clips from the scenes manifest. Kokoro is the default (local, free), but you can swap in OpenAI, ElevenLabs, Gemini, Sarvam, or mlx-audio via `engines.*` factories. Clips are cached by content hash in `.argo/<demo>/clips/`.
 
    ```js
-   import { defineConfig, engines } from '@argo-video/cli';
+   import { defineConfig, engines } from '@bhurghundii/nemo';
    export default defineConfig({
      tts: { engine: engines.openai({ model: 'tts-1-hd' }) },
    });
@@ -522,7 +520,7 @@ choco install ffmpeg       # Windows
    about 27 MB with no engine, 47 MB with OpenAI, and 435 MB with Kokoro.
 
    The commands above are for a project-local install. A **global** install
-   (`npm i -g @argo-video/cli`) needs `-g` on the engine too, and Kokoro
+   (`npm i -g @bhurghundii/nemo`) needs `-g` on the engine too, and Kokoro
    needs both packages in **one** command, because separate global installs
    do not deduplicate and you end up with two copies of the ONNX runtime:
 
@@ -533,10 +531,10 @@ choco install ffmpeg       # Windows
    With **npx**, compose the engine into the same invocation:
 
    ```bash
-   npx -p @argo-video/cli -p openai -- argo pipeline example
+   npx -p @bhurghundii/nemo -p openai -- nemo pipeline example
    ```
 
-   `npx argo doctor` prints the right command for whichever of the three
+   `npx nemo doctor` prints the right command for whichever of the three
    you are using.
 
    Word-level transcription (`tts.transcribe`) needs
@@ -559,10 +557,10 @@ choco install ffmpeg       # Windows
 
    ```bash
    # Record a reference clip (macOS)
-   bash $(npm root)/@argo-video/cli/scripts/record-voice-ref.sh assets/ref-voice.wav
+   bash $(npm root)/@bhurghundii/nemo/scripts/record-voice-ref.sh assets/ref-voice.wav
 
    # Preview cloned voice against your manifest
-   bash $(npm root)/@argo-video/cli/scripts/voice-clone-preview.sh \
+   bash $(npm root)/@bhurghundii/nemo/scripts/voice-clone-preview.sh \
      --ref-audio assets/ref-voice.wav \
      --ref-text "Transcript of what I said." \
      --voiceover demos/showcase.scenes.json --play
@@ -711,7 +709,7 @@ Typical speedup: 3-10x on macOS, 5-15x on NVIDIA. Falls back to libx264 when no 
 Disable GPU encoding with `ARGO_USE_GPU=0` (e.g., for deterministic CI builds):
 
 ```bash
-ARGO_USE_GPU=0 argo pipeline my-demo
+ARGO_USE_GPU=0 nemo pipeline my-demo
 ```
 
 ### Studio Polish
@@ -751,7 +749,7 @@ Useful for slow-mo hero moments or fast-forwarding setup steps.
 Zoom into specific elements with frame-exact ffmpeg `zoompan` — overlays stay unaffected:
 
 ```ts
-import { zoomTo } from '@argo-video/cli';
+import { zoomTo } from '@bhurghundii/nemo';
 
 narration.mark('details');
 zoomTo(page, '#revenue-chart', {
@@ -788,7 +786,7 @@ TTS runs once, then the pipeline records and exports each variant separately. Ou
 Build all demos in one command:
 
 ```bash
-npx argo pipeline --all
+npx nemo pipeline --all
 ```
 
 Discovers all `.scenes.json` files in `demosDir` and runs the full pipeline for each.
@@ -798,19 +796,19 @@ Discovers all `.scenes.json` files in `demosDir` and runs the full pipeline for 
 View all demos at a glance:
 
 ```bash
-npx argo preview
+npx nemo preview
 ```
 
-Opens a dashboard listing every discovered demo with build status, video size, resolution, and quick-action links. Run `argo preview <demo>` for the single-demo editor — scene list, overlay editor, frame & background panel, and a **waveform strip** painted from the aligned narration WAV (click-to-seek, mirrored playhead).
+Opens a dashboard listing every discovered demo with build status, video size, resolution, and quick-action links. Run `nemo preview <demo>` for the single-demo editor — scene list, overlay editor, frame & background panel, and a **waveform strip** painted from the aligned narration WAV (click-to-seek, mirrored playhead).
 
 ### Video Import
 
 Bring any existing video into Argo for post-production — add voiceover, overlays, and scene boundaries:
 
 ```bash
-npx argo import recording.mp4              # import with auto-detected name
-npx argo import recording.mp4 --demo myapp # custom demo name
-npx argo preview myapp                     # open in editor
+npx nemo import recording.mp4              # import with auto-detected name
+npx nemo import recording.mp4 --demo myapp # custom demo name
+npx nemo preview myapp                     # open in editor
 ```
 
 Import scaffolds a `.scenes.json` manifest and `.timing.json` from the video. In the preview editor you can scrub the timeline, add scene boundaries at any point, write voiceover text, drag-to-snap overlays into position, and export — all without re-recording. Overlays are composited as PNGs with adaptive theme detection (light/dark auto-detected from video frames).

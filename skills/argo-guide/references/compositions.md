@@ -156,8 +156,8 @@ The full catalog is at <https://hyperframes.heygen.com/catalog/>.
 The flagship pattern: hyperframes-grade compositions bookend (or interleave with) Argo recordings of the real app. Each scene is one or the other.
 
 ```typescript
-import { test } from '@argo-video/cli';
-import { renderComposition, spotlight, focusRing } from '@argo-video/cli';
+import { test } from '@bhurghundii/nemo';
+import { renderComposition, spotlight, focusRing } from '@bhurghundii/nemo';
 
 test('product-launch', async ({ page, narration }) => {
   test.setTimeout(180_000);

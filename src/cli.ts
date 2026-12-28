@@ -90,7 +90,7 @@ export function createProgram(): Command {
   const program = new Command();
 
   program
-    .name('argo')
+    .name('nemo')
     .description('Turn Playwright demo scripts into polished product demo videos with AI voiceover')
     .version(version, '-V, --version', 'output the version number')
     .option('-c, --config <path>', 'path to config file');
@@ -442,13 +442,13 @@ export function createProgram(): Command {
           for (const item of items) {
             console.log(`${item.type.replace('hyperframes:', '').padEnd(10)} ${item.name}`);
           }
-          console.log(`\n${items.length} items. Install with: argo add <name>`);
+          console.log(`\n${items.length} items. Install with: nemo add <name>`);
         }
         return;
       }
 
       if (!name) {
-        console.error('Usage: argo add <name>  (or argo add --list)');
+        console.error('Usage: nemo add <name>  (or nemo add --list)');
         process.exitCode = 1;
         return;
       }
@@ -613,7 +613,7 @@ export function createProgram(): Command {
 
   program
     .command('import <video-file>')
-    .description('Import an external video for post-production in argo preview')
+    .description('Import an external video for post-production in nemo preview')
     .option('--demo <name>', 'demo name (default: derived from video filename)')
     .option('--force', 'overwrite existing scaffold files (.scenes.json, .timing.json)')
     .action(async (videoFile: string, cmdOpts: { demo?: string; force?: boolean }) => {
@@ -631,7 +631,7 @@ export function createProgram(): Command {
       const dimStr = result.dimensions ? ` ${result.dimensions.width}×${result.dimensions.height}` : '';
       console.log(`\nImported ${basename(videoFile)} as "${result.demoName}" (${durationSec}s${dimStr})`);
       console.log(`\nNext steps:`);
-      console.log(`  1. Run: npx argo preview ${result.demoName}`);
+      console.log(`  1. Run: npx nemo preview ${result.demoName}`);
       console.log(`  2. Scrub the video and add scene boundaries`);
       console.log(`  3. Write voiceover text for each scene`);
       console.log(`  4. Click Export to generate the final video\n`);

@@ -1,4 +1,4 @@
-import { test } from '@argo-video/cli';
+import { test } from '@bhurghundii/nemo';
 
 test('shaders-showcase', async ({ page, narration }) => {
   test.setTimeout(180_000);

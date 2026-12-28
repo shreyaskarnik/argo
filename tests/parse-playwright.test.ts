@@ -141,8 +141,8 @@ describe('generateDemoScript', () => {
     const script = generateDemoScript(parsed);
 
     // SIMPLE_TEST has expect() calls, so the import includes expect
-    expect(script).toContain("import { test, expect } from '@argo-video/cli'");
-    expect(script).toContain("import { showOverlay, withOverlay } from '@argo-video/cli'");
+    expect(script).toContain("import { test, expect } from '@bhurghundii/nemo'");
+    expect(script).toContain("import { showOverlay, withOverlay } from '@bhurghundii/nemo'");
     expect(script).toContain('await narration.startRecording(page)');
     expect(script).toContain("narration.mark('login')");
     expect(script).toContain("narration.durationFor('login')");

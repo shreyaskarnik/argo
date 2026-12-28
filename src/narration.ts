@@ -93,7 +93,7 @@ export class NarrationTimeline {
    * next `mark()` lands at ~0ms — no head-trim heuristic needed downstream.
    *
    * No-op when ARGO_SCREENCAST_PATH is unset (e.g., running standalone in
-   * VS Code without the argo pipeline). The fixture wires the env var.
+   * VS Code without the nemo pipeline). The fixture wires the env var.
    */
   /** True once `startRecording()` has been called and the screencast is
    *  active. Used by `renderComposition` to decide whether to start the
@@ -113,7 +113,7 @@ export class NarrationTimeline {
       throw new Error('startRecording() already called for this timeline');
     }
 
-    // Pin recording size from env (set by the argo pipeline) when the caller
+    // Pin recording size from env (set by the nemo pipeline) when the caller
     // didn't specify — otherwise Playwright's default isn't guaranteed to match
     // the configured viewport (webkit picks 800x450). Caller-passed size wins.
     let size = options.size;
@@ -538,7 +538,7 @@ export class NarrationTimeline {
         this._fallbackWarned = true;
         console.warn(
           `Warning: scene durations not loaded — using ${fallback}ms fallback for "${scene}" (and subsequent scenes). ` +
-          `Run 'argo pipeline' for TTS-synced durations, or 'argo tts generate' first.`,
+          `Run 'nemo pipeline' for TTS-synced durations, or 'nemo tts generate' first.`,
         );
       }
       return fallback;

@@ -33,7 +33,7 @@ export async function applyComponent(
   const dir = resolveBlocksDir(opts?.blocksDir);
   const file = join(dir, name, `${name}.html`);
   if (!existsSync(file)) {
-    throw new Error(`Component "${name}" is not installed (looked in ${dir}/). Run: argo add ${name}`);
+    throw new Error(`Component "${name}" is not installed (looked in ${dir}/). Run: nemo add ${name}`);
   }
   const snippet = parseComponentSnippet(readFileSync(file, 'utf-8'));
 

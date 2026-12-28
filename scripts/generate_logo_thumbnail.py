@@ -145,7 +145,7 @@ def draw_command_card(base: Image.Image) -> None:
 
     prompt_y = y0 + 64
     draw.text((x0 + 34, prompt_y), "$", font=mono, fill=(123, 217, 129))
-    draw.text((x0 + 72, prompt_y), "npx argo", font=mono, fill=(110, 187, 255))
+    draw.text((x0 + 72, prompt_y), "npx nemo", font=mono, fill=(110, 187, 255))
     draw.text((x0 + 330, prompt_y), "pipeline", font=mono, fill=(233, 239, 252))
     draw.text((x0 + 566, prompt_y), "showcase", font=mono, fill=(169, 146, 255))
 

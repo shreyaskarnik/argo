@@ -71,7 +71,7 @@ export async function installItem(opts: {
   const entry = index.find((i) => i.name === name);
   if (!entry) {
     throw new Error(
-      `Item "${name}" not found in the registry.\nBrowse available items with: argo add --list`,
+      `Item "${name}" not found in the registry.\nBrowse available items with: nemo add --list`,
     );
   }
 
@@ -79,7 +79,7 @@ export async function installItem(opts: {
   if (!kind) {
     if (entry.type === 'hyperframes:example') {
       throw new Error(
-        `"${name}" is a registry example and examples are not installable via argo add. ` +
+        `"${name}" is a registry example and examples are not installable via nemo add. ` +
           `Use the hyperframes CLI (hyperframes init --example ${name}) instead.`,
       );
     }

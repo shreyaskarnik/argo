@@ -72,7 +72,7 @@ function run(...args: string[]) {
 }
 
 describe('CLI', () => {
-  describe('argo record <demo>', () => {
+  describe('nemo record <demo>', () => {
     it('calls loadConfig and record with demo name', async () => {
       await run('record', 'onboarding');
 
@@ -102,7 +102,7 @@ describe('CLI', () => {
     });
   });
 
-  describe('argo tts generate <manifest>', () => {
+  describe('nemo tts generate <manifest>', () => {
     it('calls loadConfig and generateClips', async () => {
       await run('tts', 'generate', 'manifest.json');
 
@@ -113,7 +113,7 @@ describe('CLI', () => {
     });
   });
 
-  describe('argo export <demo>', () => {
+  describe('nemo export <demo>', () => {
     it('calls loadConfig and exportVideo', async () => {
       await run('export', 'onboarding');
 
@@ -133,7 +133,7 @@ describe('CLI', () => {
     });
   });
 
-  describe('argo pipeline <demo>', () => {
+  describe('nemo pipeline <demo>', () => {
     it('calls loadConfig and runPipeline', async () => {
       await run('pipeline', 'onboarding');
 
@@ -142,7 +142,7 @@ describe('CLI', () => {
     });
   });
 
-  describe('argo init', () => {
+  describe('nemo init', () => {
     it('calls init()', async () => {
       await run('init');
 

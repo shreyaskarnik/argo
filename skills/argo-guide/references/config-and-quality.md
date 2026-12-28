@@ -5,14 +5,14 @@
 File: `argo.config.mjs` (use `.mjs` to avoid ESM warnings in non-module projects).
 
 ```javascript
-import { defineConfig } from '@argo-video/cli';
+import { defineConfig } from '@bhurghundii/nemo';
 
 export default defineConfig({
   baseURL: 'http://localhost:3000',
   demosDir: 'demos',
   outputDir: 'videos',
-  blocksDir: 'blocks',        // where `argo add` installs hyperframes registry items (git-tracked)
-  // registry: { url: '...' }, // override the hyperframes registry for `argo add`
+  blocksDir: 'blocks',        // where `nemo add` installs hyperframes registry items (git-tracked)
+  // registry: { url: '...' }, // override the hyperframes registry for `nemo add`
   tts: { defaultVoice: 'af_heart', defaultSpeed: 1.0 },
   video: {
     width: 1920,
@@ -166,7 +166,7 @@ export: { formats: ['1:1', '9:16', 'gif'] }
 Build all demos in one command:
 
 ```bash
-npx argo pipeline --all
+npx nemo pipeline --all
 ```
 
 Discovers all `.scenes.json` files in `demosDir`, runs the full pipeline for each sequentially, and reports success/failure counts. Continues on failure — one broken demo won't block the rest.
@@ -176,7 +176,7 @@ Discovers all `.scenes.json` files in `demosDir`, runs the full pipeline for eac
 View all demos at a glance:
 
 ```bash
-npx argo preview
+npx nemo preview
 ```
 
 Opens a multi-demo dashboard listing every discovered demo with:

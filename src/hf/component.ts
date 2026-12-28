@@ -2,7 +2,7 @@
  * Parse a hyperframes component snippet (HTML + <style> + optional <script>,
  * with usage notes in HTML comments) into injectable parts.
  *
- * Components are trusted-at-install (the user chose to `argo add` them and
+ * Components are trusted-at-install (the user chose to `nemo add` them and
  * the files are git-reviewable), but cue/script `params` are runtime input —
  * they are validated before being set as CSS custom properties.
  */

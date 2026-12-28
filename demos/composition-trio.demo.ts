@@ -8,8 +8,8 @@
 //   PATH="/opt/homebrew/opt/node@22/bin:$PATH" npx hyperframes add blue-sweater-intro-video
 //
 // All composition + asset files are gitignored — install per checkout.
-import { test } from '@argo-video/cli';
-import { renderComposition } from '@argo-video/cli';
+import { test } from '@bhurghundii/nemo';
+import { renderComposition } from '@bhurghundii/nemo';
 
 test('composition-trio', async ({ page, narration }) => {
   test.setTimeout(120_000);

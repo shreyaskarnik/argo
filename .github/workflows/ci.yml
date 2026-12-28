@@ -59,7 +59,7 @@ jobs:
         run: echo "TARBALL=$(pwd)/$(npm pack --silent)" >> "$GITHUB_ENV"
 
       # Outside the repo tree on purpose: inside it, Node would resolve
-      # @argo-video/cli from the checkout's node_modules and the tarball
+      # @bhurghundii/nemo from the checkout's node_modules and the tarball
       # would never actually be exercised.
       - name: Install fixture against the tarball
         run: |
@@ -67,12 +67,12 @@ jobs:
           cd "$RUNNER_TEMP/pack-smoke"
           npm install
           npm install "$TARBALL"
-          npm ls @argo-video/cli
+          npm ls @bhurghundii/nemo
           # Resolve through the exports map the way a consumer does. A missing
           # or wrong condition there breaks every downstream project while the
           # repo's own suite, which imports from src/, stays green.
           node --input-type=module -e "
-            const m = await import('@argo-video/cli');
+            const m = await import('@bhurghundii/nemo');
             for (const name of ['test', 'defineConfig', 'showOverlay']) {
               if (!(name in m)) throw new Error('missing export: ' + name);
             }
@@ -87,7 +87,7 @@ jobs:
         run: cd "$RUNNER_TEMP/pack-smoke" && npx playwright install --with-deps chromium
 
       - name: Run pipeline from the installed package
-        run: cd "$RUNNER_TEMP/pack-smoke" && npx argo pipeline hello-world --browser chromium
+        run: cd "$RUNNER_TEMP/pack-smoke" && npx nemo pipeline hello-world --browser chromium
 
       - name: Verify output
         run: |
@@ -127,7 +127,7 @@ jobs:
       - run: npm run build
 
       - name: Run pipeline
-        run: npx tsx bin/argo.js pipeline ci-smoke --config demos/ci-smoke.config.mjs --browser "$ARGO_BROWSER"
+        run: npx tsx bin/nemo.js pipeline ci-smoke --config demos/ci-smoke.config.mjs --browser "$ARGO_BROWSER"
 
       - name: Verify output
         run: |

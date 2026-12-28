@@ -1,4 +1,4 @@
-import { defineConfig } from '@argo-video/cli';
+import { defineConfig } from '@bhurghundii/nemo';
 
 export default defineConfig({
   // Playwright fulfills this origin from pseudo-cursor.html; no server needed.

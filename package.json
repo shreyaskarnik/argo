@@ -1,12 +1,12 @@
 {
-  "name": "@argo-video/cli",
+  "name": "@bhurghundii/nemo",
   "version": "0.42.1",
   "description": "Turn Playwright demo scripts into polished product demo videos with AI voiceover",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "argo": "./bin/argo.js"
+    "nemo": "./bin/nemo.js"
   },
   "exports": {
     ".": {
@@ -50,7 +50,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/shreyaskarnik/argo.git"
+    "url": "https://github.com/bhurghundii/nemo.git"
   },
   "license": "MIT",
   "files": [

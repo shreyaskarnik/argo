@@ -23,7 +23,7 @@ describe('validateDemo', () => {
     expect(result.errors[0]).toContain('Demo script not found');
   });
 
-  it('errors when script does not import from @argo-video/cli', async () => {
+  it('errors when script does not import from @bhurghundii/nemo', async () => {
     await writeFile(join(dir, 'demos', 'bad.demo.ts'), `
       import { test } from '@playwright/test';
       test('bad', async ({ page }) => {
@@ -31,12 +31,12 @@ describe('validateDemo', () => {
       });
     `);
     const result = await validateDemo({ demoName: 'bad', demosDir: join(dir, 'demos') });
-    expect(result.errors.some(e => e.includes("@argo-video/cli"))).toBe(true);
+    expect(result.errors.some(e => e.includes("@bhurghundii/nemo"))).toBe(true);
   });
 
   it('warns when no narration.mark() calls found', async () => {
     await writeFile(join(dir, 'demos', 'empty.demo.ts'), `
-      import { test } from '@argo-video/cli';
+      import { test } from '@bhurghundii/nemo';
       test('empty', async ({ page }) => {
         await page.goto('/');
       });
@@ -48,7 +48,7 @@ describe('validateDemo', () => {
 
   it('warns when scenes manifest is missing', async () => {
     await writeFile(join(dir, 'demos', 'novoice.demo.ts'), `
-      import { test } from '@argo-video/cli';
+      import { test } from '@bhurghundii/nemo';
       test('novoice', async ({ page, narration }) => {
         narration.mark('intro');
       });
@@ -59,7 +59,7 @@ describe('validateDemo', () => {
 
   it('warns on scene name mismatch between script and scenes manifest', async () => {
     await writeFile(join(dir, 'demos', 'mismatch.demo.ts'), `
-      import { test } from '@argo-video/cli';
+      import { test } from '@bhurghundii/nemo';
       test('mismatch', async ({ page, narration }) => {
         narration.mark('intro');
         narration.mark('ending');
@@ -76,7 +76,7 @@ describe('validateDemo', () => {
 
   it('errors on invalid scenes manifest JSON', async () => {
     await writeFile(join(dir, 'demos', 'badjson.demo.ts'), `
-      import { test } from '@argo-video/cli';
+      import { test } from '@bhurghundii/nemo';
       test('badjson', async ({ page, narration }) => { narration.mark('a'); });
     `);
     await writeFile(join(dir, 'demos', 'badjson.scenes.json'), '{ not valid json');
@@ -86,7 +86,7 @@ describe('validateDemo', () => {
 
   it('errors on invalid overlay type/placement/motion in scenes manifest', async () => {
     await writeFile(join(dir, 'demos', 'badoverlay.demo.ts'), `
-      import { test } from '@argo-video/cli';
+      import { test } from '@bhurghundii/nemo';
       test('badoverlay', async ({ page, narration }) => { narration.mark('a'); });
     `);
     await writeFile(join(dir, 'demos', 'badoverlay.scenes.json'), JSON.stringify([
@@ -104,8 +104,8 @@ describe('validateDemo', () => {
 
   it('passes cleanly with valid demo + scenes manifest', async () => {
     await writeFile(join(dir, 'demos', 'good.demo.ts'), `
-      import { test } from '@argo-video/cli';
-      import { showOverlay } from '@argo-video/cli';
+      import { test } from '@bhurghundii/nemo';
+      import { showOverlay } from '@bhurghundii/nemo';
       test('good', async ({ page, narration }) => {
         narration.mark('intro');
         narration.mark('done');
@@ -122,7 +122,7 @@ describe('validateDemo', () => {
 
   it('passes cleanly with valid demo + scenes manifest including overlays', async () => {
     await writeFile(join(dir, 'demos', 'withoverlay.demo.ts'), `
-      import { test } from '@argo-video/cli';
+      import { test } from '@bhurghundii/nemo';
       test('withoverlay', async ({ page, narration }) => {
         narration.mark('intro');
       });
@@ -155,7 +155,7 @@ describe('validate — block cues', () => {
   });
 
   it('accepts type="block" when the block exists', async () => {
-    writeFileSync(join(demosDir, 'd.demo.ts'), `import { test } from '@argo-video/cli'; narration.mark('s1');`);
+    writeFileSync(join(demosDir, 'd.demo.ts'), `import { test } from '@bhurghundii/nemo'; narration.mark('s1');`);
     writeFileSync(join(demosDir, 'd.scenes.json'), JSON.stringify([
       { scene: 's1', overlay: { type: 'block', block: 'x-post', props: {} } },
     ]));
@@ -164,7 +164,7 @@ describe('validate — block cues', () => {
   });
 
   it('rejects unknown block names', async () => {
-    writeFileSync(join(demosDir, 'd.demo.ts'), `import { test } from '@argo-video/cli'; narration.mark('s1');`);
+    writeFileSync(join(demosDir, 'd.demo.ts'), `import { test } from '@bhurghundii/nemo'; narration.mark('s1');`);
     writeFileSync(join(demosDir, 'd.scenes.json'), JSON.stringify([
       { scene: 's1', overlay: { type: 'block', block: 'nonexistent', props: {} } },
     ]));
@@ -173,7 +173,7 @@ describe('validate — block cues', () => {
   });
 
   it('accepts type="arrow" (regression — was missing from validTypes)', async () => {
-    writeFileSync(join(demosDir, 'd.demo.ts'), `import { test } from '@argo-video/cli'; narration.mark('s1');`);
+    writeFileSync(join(demosDir, 'd.demo.ts'), `import { test } from '@bhurghundii/nemo'; narration.mark('s1');`);
     writeFileSync(join(demosDir, 'd.scenes.json'), JSON.stringify([
       { scene: 's1', overlay: { type: 'arrow', direction: 'down' } },
     ]));
@@ -197,7 +197,7 @@ describe('validate — GSAP motions', () => {
   });
 
   it('accepts a well-formed GSAP motion object', async () => {
-    writeFileSync(join(demosDir, 'd.demo.ts'), `import { test } from '@argo-video/cli'; narration.mark('s1');`);
+    writeFileSync(join(demosDir, 'd.demo.ts'), `import { test } from '@bhurghundii/nemo'; narration.mark('s1');`);
     writeFileSync(join(demosDir, 'd.scenes.json'), JSON.stringify([
       {
         scene: 's1',
@@ -216,7 +216,7 @@ describe('validate — GSAP motions', () => {
   });
 
   it('rejects unknown GSAP eases', async () => {
-    writeFileSync(join(demosDir, 'd.demo.ts'), `import { test } from '@argo-video/cli'; narration.mark('s1');`);
+    writeFileSync(join(demosDir, 'd.demo.ts'), `import { test } from '@bhurghundii/nemo'; narration.mark('s1');`);
     writeFileSync(join(demosDir, 'd.scenes.json'), JSON.stringify([
       {
         scene: 's1',
@@ -232,7 +232,7 @@ describe('validate — GSAP motions', () => {
   });
 
   it('rejects motion.raw without allowRawGsap', async () => {
-    writeFileSync(join(demosDir, 'd.demo.ts'), `import { test } from '@argo-video/cli'; narration.mark('s1');`);
+    writeFileSync(join(demosDir, 'd.demo.ts'), `import { test } from '@bhurghundii/nemo'; narration.mark('s1');`);
     writeFileSync(join(demosDir, 'd.scenes.json'), JSON.stringify([
       {
         scene: 's1',
@@ -248,7 +248,7 @@ describe('validate — GSAP motions', () => {
   });
 
   it('accepts motion.raw when allowRawGsap=true', async () => {
-    writeFileSync(join(demosDir, 'd.demo.ts'), `import { test } from '@argo-video/cli'; narration.mark('s1');`);
+    writeFileSync(join(demosDir, 'd.demo.ts'), `import { test } from '@bhurghundii/nemo'; narration.mark('s1');`);
     writeFileSync(join(demosDir, 'd.scenes.json'), JSON.stringify([
       {
         scene: 's1',

@@ -1,5 +1,5 @@
-import { test } from '@argo-video/cli';
-import { showOverlay } from '@argo-video/cli';
+import { test } from '@bhurghundii/nemo';
+import { showOverlay } from '@bhurghundii/nemo';
 
 test('blocks-showcase', async ({ page, narration }) => {
   test.setTimeout(180_000);

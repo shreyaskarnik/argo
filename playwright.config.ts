@@ -6,7 +6,7 @@ import { defineConfig } from '@playwright/test';
  *
  * Reads the showcase demo config for browser/viewport settings.
  * For the full pipeline (TTS + record + export), use:
- *   npx argo pipeline <demo> --config demos/showcase.config.mjs
+ *   npx nemo pipeline <demo> --config demos/showcase.config.mjs
  */
 export default defineConfig({
   preserveOutput: 'always',

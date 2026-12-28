@@ -1,4 +1,4 @@
-import { test } from '@argo-video/cli';
+import { test } from '@bhurghundii/nemo';
 
 test('ci-smoke', async ({ page, narration }) => {
   test.setTimeout(60_000);

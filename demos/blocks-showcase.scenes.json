@@ -95,7 +95,7 @@
   },
   {
     "scene": "closing",
-    "text": "Five blocks today, more on the way. And the format is designed for a future argo add command.",
+    "text": "Five blocks today, more on the way. And the format is designed for a future nemo add command.",
     "overlay": {
       "type": "headline-card",
       "title": "More blocks coming →",

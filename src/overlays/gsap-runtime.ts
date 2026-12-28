@@ -49,7 +49,7 @@ export async function runGsapMotion(
   phase: GsapPhase,
 ): Promise<void> {
   const tween = motion[phase];
-  // Gate raw at the runtime as well as at `argo validate` — catches inline
+  // Gate raw at the runtime as well as at `nemo validate` — catches inline
   // cues that skip the validator.
   const rawAllowed = process.env.ARGO_ALLOW_RAW_GSAP === '1';
   const raw = phase === 'in' && rawAllowed ? motion.raw ?? null : null;

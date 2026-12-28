@@ -10,8 +10,8 @@
 // Drops `compositions/vfx-iphone-device.html` plus `models/{iphone,macbook}.glb`
 // + texture PNGs into the project. These are gitignored — install per checkout.
 import { writeFileSync, appendFileSync } from 'node:fs';
-import { test } from '@argo-video/cli';
-import { renderComposition } from '@argo-video/cli';
+import { test } from '@bhurghundii/nemo';
+import { renderComposition } from '@bhurghundii/nemo';
 
 // Browser-side logs and errors are buffered by record.ts and only surfaced
 // on a Playwright failure, so write them directly to disk for diagnosis

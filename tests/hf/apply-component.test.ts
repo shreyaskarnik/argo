@@ -73,7 +73,7 @@ describeWithCapability(await canLaunchChromium(), 'a Chromium binary')('applyCom
   });
 
   it('throws for a component that is not installed', async () => {
-    await expect(applyComponent(page, 'nope', { blocksDir: tmp })).rejects.toThrow(/argo add nope/);
+    await expect(applyComponent(page, 'nope', { blocksDir: tmp })).rejects.toThrow(/nemo add nope/);
   });
 
   it('rejects unsafe params before touching the page', async () => {

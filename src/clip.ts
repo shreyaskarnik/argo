@@ -44,7 +44,7 @@ export async function extractClip(options: ClipOptions): Promise<string> {
 
   if (!existsSync(videoPath)) {
     throw new Error(
-      `No exported video found at ${videoPath}. Run 'argo pipeline ${demoName}' first.`
+      `No exported video found at ${videoPath}. Run 'nemo pipeline ${demoName}' first.`
     );
   }
 

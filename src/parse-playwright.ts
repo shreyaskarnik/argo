@@ -258,11 +258,11 @@ export function generateDemoScript(parsed: ParsedPlaywrightTest): string {
   );
 
   if (hasExpect) {
-    lines.push("import { test, expect } from '@argo-video/cli';");
+    lines.push("import { test, expect } from '@bhurghundii/nemo';");
   } else {
-    lines.push("import { test } from '@argo-video/cli';");
+    lines.push("import { test } from '@bhurghundii/nemo';");
   }
-  lines.push("import { showOverlay, withOverlay } from '@argo-video/cli';");
+  lines.push("import { showOverlay, withOverlay } from '@bhurghundii/nemo';");
   lines.push('');
   lines.push(`test('${parsed.testName}', async ({ page, narration }) => {`);
 

@@ -24,7 +24,7 @@ async function canBindLocalhost(): Promise<boolean> {
 
 const describeE2E = describeWithCapability(await canBindLocalhost(), 'a bindable loopback socket');
 
-describeE2E('E2E: argo record', () => {
+describeE2E('E2E: nemo record', () => {
   let server: FakeServer;
   let workDir: string;
 

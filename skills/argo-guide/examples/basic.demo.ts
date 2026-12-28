@@ -2,13 +2,13 @@
  * Example Argo demo script — use as a starting template.
  *
  * Key points:
- * - Import `test` from '@argo-video/cli', NOT '@playwright/test'
+ * - Import `test` from '@bhurghundii/nemo', NOT '@playwright/test'
  * - Every scene in the .scenes.json manifest needs a matching narration.mark()
  * - Use durationFor() instead of hardcoded waitForTimeout values
  * - Call `await narration.startRecording(page)` once setup is done — code
  *   before this call is excluded from the final video
  */
-import { test } from '@argo-video/cli';
+import { test } from '@bhurghundii/nemo';
 import {
   showOverlay,
   withOverlay,
@@ -18,7 +18,7 @@ import {
   resetCursor,
   resetCamera,
   demoType,
-} from '@argo-video/cli';
+} from '@bhurghundii/nemo';
 // Also available: focusRing, dimAround, zoomTo, hideOverlay
 
 test('my-demo', async ({ page, narration }) => {

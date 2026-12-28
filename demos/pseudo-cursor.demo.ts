@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
-import { test, createHumanCursor, cursorHighlight, resetCursor, withOverlay } from '@argo-video/cli';
+import { test, createHumanCursor, cursorHighlight, resetCursor, withOverlay } from '@bhurghundii/nemo';
 
-// Run from the repo root: node bin/argo.js pipeline pseudo-cursor
+// Run from the repo root: node bin/nemo.js pipeline pseudo-cursor
 // Silent scenes keep this example independent of TTS engines and API keys.
 test('pseudo-cursor', async ({ page, narration }) => {
   test.setTimeout(90_000);

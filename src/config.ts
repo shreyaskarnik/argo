@@ -219,8 +219,8 @@ export interface ExportConfig {
    * regions via `aq-mode=3`); `'gpu'` uses the platform's hardware encoder
    * (faster but videotoolbox in particular can introduce watercolor banding).
    *
-   * Defaults: `argo pipeline` and `argo export` default to `'cpu'` for max
-   * quality on a one-shot run; `argo preview`'s re-export defaults to `'gpu'`
+   * Defaults: `nemo pipeline` and `nemo export` default to `'cpu'` for max
+   * quality on a one-shot run; `nemo preview`'s re-export defaults to `'gpu'`
    * for fast iteration. The `ARGO_USE_GPU` env var still wins as an override. */
   encoder?: 'cpu' | 'gpu';
 }
@@ -238,9 +238,9 @@ export interface ArgoConfig {
   baseURL?: string;
   demosDir: string;
   outputDir: string;
-  /** Directory where `argo add` installs hyperframes registry items. Default 'blocks'. */
+  /** Directory where `nemo add` installs hyperframes registry items. Default 'blocks'. */
   blocksDir: string;
-  /** Registry override for `argo add`. Defaults to the hyperframes GitHub registry. */
+  /** Registry override for `nemo add`. Defaults to the hyperframes GitHub registry. */
   registry?: { url?: string };
   tts: TTSConfig;
   video: VideoConfig;

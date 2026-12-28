@@ -5,7 +5,7 @@
 Argo supports 7 TTS engines via typed factory functions in config:
 
 ```javascript
-import { defineConfig, engines } from '@argo-video/cli';
+import { defineConfig, engines } from '@bhurghundii/nemo';
 
 export default defineConfig({
   tts: {
@@ -16,8 +16,8 @@ export default defineConfig({
 ```
 
 Every engine is an optional peer dependency. npm does not install any of
-them automatically, so a fresh `@argo-video/cli` has no TTS engine until one
-is added. `npx argo doctor` lists which are present.
+them automatically, so a fresh `@bhurghundii/nemo` has no TTS engine until one
+is added. `npx nemo doctor` lists which are present.
 
 | Engine | Type | Install | Voices |
 |--------|------|---------|--------|
@@ -32,7 +32,7 @@ is added. `npx argo doctor` lists which are present.
 Those commands assume a project-local Argo. For a global install add `-g`,
 and install Kokoro's two packages in one command so npm deduplicates the
 ONNX runtime: `npm i -g kokoro-js@1 @huggingface/transformers@3`. For npx,
-compose them: `npx -p @argo-video/cli -p openai -- argo pipeline <demo>`.
+compose them: `npx -p @bhurghundii/nemo -p openai -- nemo pipeline <demo>`.
 
 Cloud engines read API keys from environment variables (`OPENAI_API_KEY`, `ELEVENLABS_API_KEY`, `GEMINI_API_KEY`, `SARVAM_API_KEY`) or accept `apiKey` in factory options.
 
@@ -107,7 +107,7 @@ Qwen3-TTS produces the best clone quality. CSM is supported but lower quality.
 
 ### Helper Scripts
 
-Use `$(npm root)/@argo-video/cli/scripts/` for npm installs, or `./scripts/` if working in the Argo repo:
+Use `$(npm root)/@bhurghundii/nemo/scripts/` for npm installs, or `./scripts/` if working in the Argo repo:
 
 - `record-voice-ref.sh assets/ref-voice.wav` — record reference clip via macOS microphone
 - `voice-clone-preview.sh --ref-audio ... --voiceover demos/<name>.scenes.json --play` — batch preview cloned voice

@@ -6,15 +6,15 @@
  *
  * Prerequisites:
  *   1. Serve the HTML:  python3 -m http.server 8976 --directory demos
- *   2. Run pipeline:    npx tsx bin/argo.js pipeline showcase --config demos/showcase.config.mjs
- *   3. Optional clips:  npx argo release-prep showcase --gif
+ *   2. Run pipeline:    npx tsx bin/nemo.js pipeline showcase --config demos/showcase.config.mjs
+ *   3. Optional clips:  npx nemo release-prep showcase --gif
  */
 import type { Page } from '@playwright/test';
-import { test, demoType } from '@argo-video/cli';
-import { showOverlay, withOverlay, showConfetti } from '@argo-video/cli';
-import { spotlight, focusRing, dimAround, zoomTo, resetCamera } from '@argo-video/cli';
-import { cursorHighlight, resetCursor } from '@argo-video/cli';
-import { trackCursor } from '@argo-video/cli';
+import { test, demoType } from '@bhurghundii/nemo';
+import { showOverlay, withOverlay, showConfetti } from '@bhurghundii/nemo';
+import { spotlight, focusRing, dimAround, zoomTo, resetCamera } from '@bhurghundii/nemo';
+import { cursorHighlight, resetCursor } from '@bhurghundii/nemo';
+import { trackCursor } from '@bhurghundii/nemo';
 
 /**
  * Scroll a section into view, hold briefly so the new content visually settles,

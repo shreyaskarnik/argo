@@ -48,7 +48,7 @@ export async function releasePrep(options: ReleasePrepOptions): Promise<string> 
 
   const videoPath = join(outputDir, `${demoName}.mp4`);
   if (!existsSync(videoPath)) {
-    throw new Error(`No exported video at ${videoPath}. Run 'argo pipeline ${demoName}' first.`);
+    throw new Error(`No exported video at ${videoPath}. Run 'nemo pipeline ${demoName}' first.`);
   }
 
   const chapters = getChapters(videoPath);

@@ -1,4 +1,4 @@
-import { defineConfig } from '@argo-video/cli';
+import { defineConfig } from '@bhurghundii/nemo';
 
 // Deliberately minimal. The cross-browser `ci-smoke` job already covers
 // capture-mode downgrades, dsf clamping and shader transitions; this fixture

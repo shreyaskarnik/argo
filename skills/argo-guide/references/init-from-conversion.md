@@ -3,12 +3,12 @@
 ## Usage
 
 ```bash
-npx argo init --from tests/checkout.spec.ts           # auto-derives demo name
-npx argo init --from tests/checkout.spec.ts --demo my-demo  # custom name
+npx nemo init --from tests/checkout.spec.ts           # auto-derives demo name
+npx nemo init --from tests/checkout.spec.ts --demo my-demo  # custom name
 ```
 
 This generates:
-- `demos/<name>.demo.ts` — fixture swapped to `@argo-video/cli`, `narration.mark()` + `durationFor()` inserted at scene boundaries
+- `demos/<name>.demo.ts` — fixture swapped to `@bhurghundii/nemo`, `narration.mark()` + `durationFor()` inserted at scene boundaries
 - `demos/<name>.scenes.json` — skeleton with `_hint` fields describing scene context, and lower-third overlay placeholders
 
 ## Scene Detection Heuristics
@@ -43,6 +43,6 @@ After running `init --from`, follow these steps to complete the demo:
 
 5. **Apply phonetic fixes** — for Kokoro, spell tricky words phonetically in voiceover text (e.g., `sass` for SaaS). Not needed for OpenAI. See `references/tts-engines.md` for per-engine differences.
 
-6. **Validate** — `npx argo validate <name>` checks scene name consistency.
+6. **Validate** — `npx nemo validate <name>` checks scene name consistency.
 
-7. **Record** — `npx argo pipeline <name>` to generate the video.
+7. **Record** — `npx nemo pipeline <name>` to generate the video.

@@ -14,7 +14,7 @@ describe('validate: hf-component + accent', () => {
     writeFileSync(join(tmp, 'blocks', 'vignette', 'vignette.html'), '<div></div>');
     writeFileSync(
       join(tmp, 'demos', 'd.demo.ts'),
-      `import { test } from '@argo-video/cli';\ntest('d', async ({ page, narration }) => { narration.mark('intro'); });\n`,
+      `import { test } from '@bhurghundii/nemo';\ntest('d', async ({ page, narration }) => { narration.mark('intro'); });\n`,
     );
   });
 
@@ -45,7 +45,7 @@ describe('validate: hf-component + accent', () => {
       demosDir: join(tmp, 'demos'),
       blocksDir: join(tmp, 'blocks'),
     });
-    expect(result.errors.some((e) => /grain-overlay[\s\S]*argo add/.test(e))).toBe(true);
+    expect(result.errors.some((e) => /grain-overlay[\s\S]*nemo add/.test(e))).toBe(true);
   });
 
   it('errors on an hf-component cue missing "name"', async () => {
@@ -105,7 +105,7 @@ describe('validate: hf-component + accent', () => {
       demosDir: join(tmp, 'demos'),
       blocksDir: join(tmp, 'blocks'),
     });
-    expect(missing.errors.some((e) => /logo-outro[\s\S]*argo add/.test(e))).toBe(true);
+    expect(missing.errors.some((e) => /logo-outro[\s\S]*nemo add/.test(e))).toBe(true);
   });
 
   it('errors on a malformed hf-block fit', async () => {
@@ -119,7 +119,7 @@ describe('validate: hf-component + accent', () => {
   });
 
   // Must agree with resolveHfBlockCues, which skips these at export time. If
-  // validate passed them, `argo validate` would say ok and the cutaway would
+  // validate passed them, `nemo validate` would say ok and the cutaway would
   // then quietly never appear.
   it('errors on a non-positive or non-finite hf-block fit scale', async () => {
     for (const scale of [0, -1]) {

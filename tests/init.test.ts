@@ -25,8 +25,8 @@ describe('init', () => {
   it('creates example.demo.ts with correct content', async () => {
     await init(dir);
     const content = await readFile(join(dir, 'demos', 'example.demo.ts'), 'utf-8');
-    expect(content).toContain("import { test } from '@argo-video/cli'");
-    expect(content).toContain("import { showOverlay, withOverlay } from '@argo-video/cli'");
+    expect(content).toContain("import { test } from '@bhurghundii/nemo'");
+    expect(content).toContain("import { showOverlay, withOverlay } from '@bhurghundii/nemo'");
     expect(content).toContain('await narration.startRecording(page)');
     expect(content).toContain("narration.mark('welcome')");
     expect(content).toContain('showOverlay(page,');
@@ -51,7 +51,7 @@ describe('init', () => {
   it('creates argo.config.mjs with defineConfig and comments', async () => {
     await init(dir);
     const content = await readFile(join(dir, 'argo.config.mjs'), 'utf-8');
-    expect(content).toContain("import { defineConfig } from '@argo-video/cli'");
+    expect(content).toContain("import { defineConfig } from '@bhurghundii/nemo'");
     expect(content).toContain('export default defineConfig(');
     expect(content).toContain('baseURL');
     expect(content).toContain('// deviceScaleFactor: 2,');

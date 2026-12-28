@@ -27,7 +27,7 @@
   },
   {
     "scene": "authoring",
-    "text": "Start with argo init, convert an existing Playwright test, or import any screen recording with argo import. Scenes, narration, and overlays live in one manifest.",
+    "text": "Start with nemo init, convert an existing Playwright test, or import any screen recording with nemo import. Scenes, narration, and overlays live in one manifest.",
     "speed": 0.92,
     "overlay": {
       "type": "headline-card",
@@ -143,8 +143,8 @@
     "speed": 0.92,
     "overlay": {
       "type": "headline-card",
-      "title": "npm i -D @argo-video/cli",
-      "body": "npx argo init && npx argo pipeline my-demo",
+      "title": "npm i -D @bhurghundii/nemo",
+      "body": "npx nemo init && npx nemo pipeline my-demo",
       "placement": "top-right",
       "motion": "fade-in",
       "autoBackground": true

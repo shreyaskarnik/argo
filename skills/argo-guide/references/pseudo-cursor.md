@@ -42,7 +42,7 @@ The configuration enables circle feedback; the script still creates the SVG.
 After navigating to the application, use the Argo fixture as follows:
 
 ```typescript
-import { test, createHumanCursor, cursorHighlight, resetCursor, demoType } from '@argo-video/cli';
+import { test, createHumanCursor, cursorHighlight, resetCursor, demoType } from '@bhurghundii/nemo';
 
 test('my-demo', async ({ page, narration }) => {
   test.setTimeout(90_000);
@@ -105,7 +105,7 @@ await withOverlay(page, 'interaction', {
 });
 ```
 
-Import `withOverlay` from `@argo-video/cli`. Both cues use the same marked
+Import `withOverlay` from `@bhurghundii/nemo`. Both cues use the same marked
 scene; the additional cue is inline rather than a second scenes manifest.
 The SVG and locator circles render above overlays and do not intercept input;
 the continuous-mode ring keeps its historical layer beneath overlays. Place
@@ -147,8 +147,8 @@ From the repository root:
 
 ```bash
 npm run build
-node bin/argo.js validate pseudo-cursor
-node bin/argo.js pipeline pseudo-cursor
+node bin/nemo.js validate pseudo-cursor
+node bin/nemo.js pipeline pseudo-cursor
 ```
 
 Chromium and ffmpeg are required. The HTML is served through Playwright route

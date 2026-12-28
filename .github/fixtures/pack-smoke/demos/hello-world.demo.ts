@@ -1,4 +1,4 @@
-import { test } from '@argo-video/cli';
+import { test } from '@bhurghundii/nemo';
 
 /**
  * Silent by design — the scenes manifest has no `text`, so TTS is skipped and

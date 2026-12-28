@@ -1,4 +1,4 @@
-import { defineConfig } from '@argo-video/cli';
+import { defineConfig } from '@bhurghundii/nemo';
 
 // Argo × Hyperframes crossover demo (Plan A).
 //
@@ -7,7 +7,7 @@ import { defineConfig } from '@argo-video/cli';
 //
 // Run:
 //   BASE_URL=http://127.0.0.1:8976 \
-//     npx argo pipeline argo-launch --config demos/argo-launch.config.mjs
+//     npx nemo pipeline argo-launch --config demos/argo-launch.config.mjs
 export default defineConfig({
   baseURL: 'http://127.0.0.1:8976',
   demosDir: 'demos',

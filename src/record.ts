@@ -9,7 +9,7 @@ import type { CursorHighlightOptions } from './cursor.js';
 
 export interface RecordOptions {
   demosDir: string;
-  /** Directory containing installed hyperframes components (see `argo add`). */
+  /** Directory containing installed hyperframes components (see `nemo add`). */
   blocksDir?: string;
   baseURL: string;
   video: { width: number; height: number; fps?: number };
