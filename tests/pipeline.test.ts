@@ -239,6 +239,27 @@ describe('runPipeline', () => {
     }));
   });
 
+  it("names a variant's subtitles after its video", async () => {
+    const { existsSync } = await import('node:fs');
+    await runPipeline(DEMO_NAME, {
+      ...defaultConfig,
+      export: {
+        ...defaultConfig.export,
+        variants: [{ name: 'vertical', video: { width: 1080, height: 1920 } }],
+      },
+    });
+
+    // The video is exported as <demo>-vertical.mp4; players pick up subtitles
+    // that share its base name. `<demo>.vertical.srt` would read as a
+    // "vertical" language track of <demo>.mp4 instead.
+    expect(mockedExportVideo).toHaveBeenCalledWith(expect.objectContaining({ demoName: `${DEMO_NAME}-vertical` }));
+    const out = defaultConfig.outputDir;
+    expect(existsSync(join(out, `${DEMO_NAME}-vertical.srt`))).toBe(true);
+    expect(existsSync(join(out, `${DEMO_NAME}-vertical.vtt`))).toBe(true);
+    expect(existsSync(join(out, `${DEMO_NAME}.vertical.srt`))).toBe(false);
+    expect(existsSync(join(out, `${DEMO_NAME}.vertical.vtt`))).toBe(false);
+  });
+
   it('writes narration-aligned.wav to .argo/<demo>/', async () => {
     const { existsSync } = await import('node:fs');
     await runPipeline(DEMO_NAME, defaultConfig);
