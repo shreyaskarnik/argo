@@ -106,6 +106,44 @@ describeDashboard('dashboard server', () => {
     }));
   });
 
+  it("opens each demo's preview with that demo's own options", async () => {
+    await writeFile(join(dir, 'demos', 'beta.scenes.json'), '[]');
+    const engines: Record<string, string> = { alpha: 'kokoro', beta: 'openai' };
+    const server = await startDashboardServer({
+      demosDir: join(dir, 'demos'),
+      outputDir: join(dir, 'videos'),
+      ttsDefaults: { voice: 'af_heart', speed: 1.0, engine: { engine: 'kokoro' } },
+      resolvePreviewOptions: async (demoName) => ({
+        ttsDefaults: { voice: 'v', speed: 1.0, engine: { engine: engines[demoName] } },
+        configPath: 'custom.config.mjs',
+      }),
+    });
+    close = server.close;
+
+    for (const demoName of ['alpha', 'beta']) {
+      await fetch(`${server.url}/preview/${demoName}`, { redirect: 'manual' });
+      expect(mockedStartPreviewServer).toHaveBeenLastCalledWith(expect.objectContaining({
+        demoName,
+        ttsDefaults: { voice: 'v', speed: 1.0, engine: { engine: engines[demoName] } },
+        configPath: 'custom.config.mjs',
+      }));
+    }
+  });
+
+  it("reports a demo config that fails to load instead of opening the preview", async () => {
+    const server = await startDashboardServer({
+      demosDir: join(dir, 'demos'),
+      outputDir: join(dir, 'videos'),
+      resolvePreviewOptions: async () => { throw new Error('bad config'); },
+    });
+    close = server.close;
+
+    const resp = await fetch(`${server.url}/preview/alpha`, { redirect: 'manual' });
+    expect(resp.status).toBe(500);
+    expect(await resp.text()).toContain('bad config');
+    expect(mockedStartPreviewServer).not.toHaveBeenCalled();
+  });
+
   it('reuses an already spawned preview server for repeated redirects', async () => {
     const server = await startDashboardServer({
       demosDir: join(dir, 'demos'),

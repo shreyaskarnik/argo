@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { schedulePlacements, type Placement, type SceneTiming } from './tts/align.js';
 import { ClipCache, type ManifestEntry } from './tts/cache.js';
-import { parseWavHeader } from './tts/engine.js';
+import { parseWavHeader, type TTSEngineMetadata } from './tts/engine.js';
 
 export interface SceneManifestEntry {
   scene: string;
@@ -35,10 +35,20 @@ export function buildSceneTexts(entries: SceneManifestEntry[]): Record<string, s
   return sceneTexts;
 }
 
+/** Scenes that have text to speak but no clip in `sceneDurations`. */
+export function scenesMissingClips(
+  entries: Array<{ scene: string; text?: string }>,
+  sceneDurations: Record<string, number>,
+): string[] {
+  return entries
+    .filter((entry) => entry.text?.trim() && !(entry.scene in sceneDurations))
+    .map((entry) => entry.scene);
+}
+
 export function buildSceneDurationsFromCache(
   demoName: string,
   entries: SceneManifestEntry[],
-  defaults: { voice?: string; speed?: number },
+  defaults: { voice?: string; speed?: number; engine?: TTSEngineMetadata },
   projectRoot = '.',
 ): Record<string, number> {
   const cache = new ClipCache(projectRoot);
@@ -53,6 +63,7 @@ export function buildSceneDurationsFromCache(
       voice: entry.voice ?? defaults.voice,
       speed: entry.speed ?? defaults.speed,
       lang: entry.lang,
+      engine: defaults.engine,
     };
     const clipPath = cache.getClipPath(demoName, cacheEntry);
     if (!existsSync(clipPath)) continue;

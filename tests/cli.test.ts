@@ -27,11 +27,21 @@ vi.mock('../src/pipeline.js', () => ({
   discoverDemos: vi.fn().mockReturnValue([]),
 }));
 
+vi.mock('../src/preview.js', () => ({
+  startPreviewServer: vi.fn(),
+}));
+
+vi.mock('../src/dashboard.js', () => ({
+  startDashboardServer: vi.fn(),
+}));
+
 vi.mock('../src/init.js', () => ({
   init: vi.fn(),
 }));
 
-import { loadConfig } from '../src/config.js';
+import { loadConfig, resolveDemoConfigPath } from '../src/config.js';
+import { startPreviewServer } from '../src/preview.js';
+import { startDashboardServer } from '../src/dashboard.js';
 import { record } from '../src/record.js';
 import { generateClips } from '../src/tts/generate.js';
 import { exportVideo } from '../src/export.js';
@@ -110,6 +120,63 @@ describe('CLI', () => {
       expect(mockedGenerateClips).toHaveBeenCalledWith(
         expect.objectContaining({ manifestPath: 'manifest.json' }),
       );
+    });
+  });
+
+  describe('argo preview', () => {
+    const engineConfig = (engine: string) => ({
+      ...defaultConfig,
+      tts: { ...defaultConfig.tts, engine: { generate: vi.fn(), describe: () => ({ engine }) } },
+      export: { ...defaultConfig.export, preset: `${engine}-preset` },
+    });
+
+    /** The command never returns, so wait for the server to be started instead. */
+    async function startedWith(mocked: any, ...args: string[]) {
+      mocked.mockResolvedValue({ url: 'http://127.0.0.1:1', close: vi.fn() });
+      const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+      void run(...args);
+      await vi.waitFor(() => expect(mocked).toHaveBeenCalled());
+      log.mockRestore();
+      return mocked.mock.calls[0][0];
+    }
+
+    beforeEach(() => {
+      vi.mocked(resolveDemoConfigPath).mockImplementation(async (_cwd, demo) =>
+        demo === 'beta' ? 'demos/beta.config.mjs' : undefined);
+      mockedLoadConfig.mockImplementation(async (_cwd, path) =>
+        engineConfig(path === undefined ? 'root' : path === 'demos/beta.config.mjs' ? 'beta' : 'explicit') as any);
+    });
+
+    it("gives the dashboard each demo's own config", async () => {
+      const options = await startedWith(vi.mocked(startDashboardServer), 'preview');
+
+      expect(await options.resolvePreviewOptions('alpha')).toMatchObject({
+        ttsDefaults: { engine: { engine: 'root' } },
+        exportConfig: { preset: 'root-preset' },
+      });
+      expect(await options.resolvePreviewOptions('beta')).toMatchObject({
+        ttsDefaults: { engine: { engine: 'beta' } },
+        exportConfig: { preset: 'beta-preset' },
+      });
+    });
+
+    it('uses an explicit -c for every demo in the dashboard', async () => {
+      const options = await startedWith(vi.mocked(startDashboardServer), '-c', 'other.mjs', 'preview');
+
+      expect(await options.resolvePreviewOptions('beta')).toMatchObject({
+        ttsDefaults: { engine: { engine: 'explicit' } },
+        configPath: 'other.mjs',
+      });
+    });
+
+    it('tells a single preview which -c it was started with', async () => {
+      const options = await startedWith(vi.mocked(startPreviewServer), '-c', 'other.mjs', 'preview', 'beta');
+
+      expect(options).toMatchObject({
+        demoName: 'beta',
+        ttsDefaults: { engine: { engine: 'explicit' } },
+        configPath: 'other.mjs',
+      });
     });
   });
 
