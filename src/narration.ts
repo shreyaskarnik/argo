@@ -654,7 +654,7 @@ export class NarrationTimeline {
       if (normalizeWord(w.text) !== normalized) continue;
       const elapsedInSceneMs = (Date.now() - this.startTime) - markMs;
       const remaining = w.start * 1000 - elapsedInSceneMs;
-      return remaining > 0 ? Math.ceil(remaining) : null;
+      if (remaining > 0) return Math.ceil(remaining);
     }
     return null;
   }
@@ -664,10 +664,14 @@ export class NarrationTimeline {
  * `\w` is ASCII-only and strips a non-Latin token to '', so every such
  * token compares equal. `\p{M}` is needed too: combining marks carry the
  * sound in Devanagari, Thai and Arabic. NFC first, so decomposed equals
- * precomposed.
+ * precomposed. Lowercasing İ produces i plus a combining dot. Fold just
+ * that pair so İ matches i without dropping marks from other letters.
  */
 const normalizeWord = (s: string): string =>
-  s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}']/gu, '');
+  s.normalize('NFC')
+    .toLowerCase()
+    .replaceAll('i\u0307', 'i')
+    .replace(/[^\p{L}\p{M}\p{N}']/gu, '');
 
 export interface WordTiming {
   text: string;

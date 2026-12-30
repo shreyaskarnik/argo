@@ -19,6 +19,8 @@ const TRANSCRIPT = {
     zh: WORDS(['两', 1], ['个', 2], ['申请', 3]),
     hi: WORDS(['दो', 1], ['अनुरोध,', 2], ['स्वीकृत।', 3]),
     de: WORDS(['Zwei', 1], ['Anträge,', 2], ['genehmigt.', 3]),
+    repeated: WORDS(['Istanbul', 0], ['İstanbul', 2]),
+    tr: WORDS(['İzmir,', 1], ['Istanbul', 2], ['ışık', 3]),
     en: WORDS(['Two', 1], ['requests,', 2], ['approved.', 3]),
 
     // Pairs differing only by a combining mark: without \p{M} each collapses
@@ -63,6 +65,18 @@ describe('atWord across scripts', () => {
     const ms = atStartOf(scene).atWord(scene, anchor);
     expect(ms).toBeGreaterThan(2500);
     expect(ms).toBeLessThanOrEqual(3000);
+  });
+
+  it('matches dotted capital İ in either the anchor or the transcript', () => {
+    const timeline = atStartOf('tr');
+    expect(timeline.atWord('tr', 'İstanbul')).toBeGreaterThan(1500);
+    expect(timeline.atWord('tr', 'I\u0307stanbul')).toBeGreaterThan(1500);
+    expect(timeline.atWord('tr', 'izmir')).toBeGreaterThan(0);
+    expect(timeline.atWord('tr', 'işik')).toBeNull();
+  });
+
+  it('skips an elapsed spelling when the same word is still ahead', () => {
+    expect(atStartOf('repeated').atWord('repeated', 'İstanbul')).toBeGreaterThan(1500);
   });
 
   it('keeps a diacritic significant instead of stripping it', () => {
